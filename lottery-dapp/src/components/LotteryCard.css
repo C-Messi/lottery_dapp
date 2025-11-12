@@ -1,0 +1,166 @@
+.lottery-card {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.lottery-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.lottery-card-header h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #fff;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: #fbbf24;
+  color: #78350f;
+}
+
+.status-open {
+  background: #10b981;
+  color: #064e3b;
+}
+
+.status-close {
+  background: #6b7280;
+  color: #fff;
+}
+
+.status-claimable {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.lottery-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.prize-pool {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.prize-pool-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+}
+
+.prize-pool-amount {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.countdown {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.countdown-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 12px;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+.countdown-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.countdown-unit {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+.countdown-separator {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 4px;
+}
+
+.final-number {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.final-number-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 12px;
+}
+
+.final-number-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fbbf24;
+  letter-spacing: 4px;
+  font-family: "Courier New", monospace;
+}
+
+.lottery-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.info-row span:last-child {
+  font-weight: 600;
+  color: #fff;
+}
+

@@ -1,0 +1,105 @@
+.my-tickets {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.my-tickets h3 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+.my-tickets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.claim-button {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.claim-button:hover {
+  transform: translateY(-2px);
+}
+
+.empty-tickets {
+  padding: 40px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-tickets p {
+  margin: 8px 0;
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.ticket-card {
+  background: #2a2a2a;
+  border-radius: 12px;
+  padding: 16px;
+  border: 2px solid #3a3a3a;
+  transition: all 0.2s;
+}
+
+.ticket-card:hover {
+  border-color: #4a4a4a;
+  transform: translateY(-2px);
+}
+
+.ticket-card.claimed {
+  opacity: 0.6;
+  border-color: #6b7280;
+}
+
+.ticket-id {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 8px;
+}
+
+.ticket-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  font-family: "Courier New", monospace;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.ticket-status {
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.ticket-status.active {
+  background: #10b981;
+  color: #064e3b;
+}
+
+.ticket-status.claimed {
+  background: #6b7280;
+  color: #fff;
+}
+
