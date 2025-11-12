@@ -46,20 +46,3 @@ export const mockMyTickets: Ticket[] = [
   { ticketId: BigInt(1005), number: 5678901, claimed: false },
 ];
 
-export const mockPastLotteries: Array<Lottery & { lotteryId: number }> = [
-  {
-    ...mockCurrentLottery,
-    lotteryId: 1,
-    status: LotteryStatus.Claimable,
-    finalNumber: 1234567,
-    endTime: BigInt(Math.floor(Date.now() / 1000) - 86400 * 2),
-  },
-  {
-    ...mockCurrentLottery,
-    lotteryId: 2,
-    status: LotteryStatus.Claimable,
-    finalNumber: 2345678,
-    endTime: BigInt(Math.floor(Date.now() / 1000) - 86400 * 3),
-  },
-];
-

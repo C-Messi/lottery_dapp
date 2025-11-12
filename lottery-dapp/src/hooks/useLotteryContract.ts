@@ -126,3 +126,31 @@ export const useUserTickets = (lotteryId: number | undefined, cursor: bigint = B
   };
 };
 
+// Hook to get rewards for a ticket
+export const useTicketReward = (
+  lotteryId: number | undefined,
+  ticketId: bigint | undefined,
+  bracket: number | undefined
+) => {
+  const { data, isLoading, error, refetch } = useReadContract({
+    address: LOTTERY_CONTRACT_ADDRESS,
+    abi: LOTTERY_ABI,
+    functionName: "viewRewardsForTicketId",
+    args:
+      lotteryId !== undefined && ticketId !== undefined && bracket !== undefined
+        ? [BigInt(lotteryId), ticketId, bracket]
+        : undefined,
+    chainId: baseSepolia.id,
+    query: {
+      enabled: lotteryId !== undefined && ticketId !== undefined && bracket !== undefined,
+    },
+  });
+
+  return {
+    reward: data != null ? (typeof data === "bigint" ? data : BigInt(String(data))) : undefined,
+    isLoading,
+    error,
+    refetch,
+  };
+};
+

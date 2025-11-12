@@ -93,5 +93,16 @@ export const LOTTERY_ABI = [
     stateMutability: "view",
     type: "function",
   },
+  {
+    inputs: [
+      { internalType: "uint256", name: "_lotteryId", type: "uint256" },
+      { internalType: "uint256[]", name: "_ticketIds", type: "uint256[]" },
+      { internalType: "uint32[]", name: "_brackets", type: "uint32[]" },
+    ],
+    name: "claimTickets",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
 ] as const;
 

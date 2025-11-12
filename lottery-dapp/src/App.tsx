@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { LotteryCard } from "./components/LotteryCard";
 import { BuyTickets } from "./components/BuyTickets";
 import { MyTickets } from "./components/MyTickets";
-import { PastLotteries } from "./components/PastLotteries";
+import { Statistics } from "./components/Statistics";
 import { useLottery } from "./hooks/useLottery";
 import { useCurrentLotteryId, useCurrentTicketId } from "./hooks/useLotteryContract";
 import { useERC20Balance } from "./hooks/useERC20";
@@ -12,11 +12,20 @@ import { formatPoq } from "./utils/format";
 import "./App.css";
 
 function App() {
-  const { currentLottery, myTickets, pastLotteries, buyTickets, claimTickets, currentLotteryId, currentTicketId, isLoading, isBuyingTickets, buyTicketsError, refetch } = useLottery();
+  const { currentLottery, myTickets, buyTickets, claimTickets, currentLotteryId, currentTicketId, isLoading, isBuyingTickets, buyTicketsError, isClaimingTickets, claimTicketsError, refetch } = useLottery();
   const { currentLotteryId: testLotteryId, refetch: refetchTest } = useCurrentLotteryId();
   const { currentTicketId: testCurrentTicketId, refetch: refetchCurrentTicketId } = useCurrentTicketId();
   const { balance, symbol, decimals, refetch: refetchERC20 } = useERC20Balance();
   const [testResult, setTestResult] = useState<string>("");
+  // Shared lottery ID state for synchronization between LotteryCard and MyTickets
+  const [selectedLotteryId, setSelectedLotteryId] = useState<number | undefined>(currentLotteryId);
+  
+  // Update selectedLotteryId when currentLotteryId changes
+  useEffect(() => {
+    if (currentLotteryId !== undefined) {
+      setSelectedLotteryId(currentLotteryId);
+    }
+  }, [currentLotteryId]);
 
   const handleTestLotteryId = async () => {
     setTestResult("正在获取...");
@@ -170,7 +179,14 @@ function App() {
           ) : (
             <div className="main-content">
               <div className="left-column">
-                <LotteryCard lottery={currentLottery} lotteryId={currentLotteryId} currentTicketId={currentTicketId} />
+                <LotteryCard 
+                  lottery={currentLottery} 
+                  lotteryId={currentLotteryId} 
+                  currentTicketId={currentTicketId}
+                  currentLotteryId={currentLotteryId}
+                  selectedLotteryId={selectedLotteryId}
+                  onLotteryIdChange={setSelectedLotteryId}
+                />
                 <BuyTickets 
                   lottery={currentLottery} 
                   onBuyTickets={buyTickets}
@@ -180,8 +196,19 @@ function App() {
               </div>
 
               <div className="right-column">
-                <MyTickets tickets={myTickets} onClaim={claimTickets} />
-                <PastLotteries lotteries={pastLotteries} />
+                <MyTickets 
+                  tickets={myTickets} 
+                  onClaim={claimTickets} 
+                  currentLotteryId={currentLotteryId}
+                  selectedLotteryId={selectedLotteryId}
+                  isClaiming={isClaimingTickets}
+                  claimError={claimTicketsError}
+                />
+                <Statistics 
+                  participants={1234} 
+                  points={5678} 
+                  referrals={90} 
+                />
               </div>
             </div>
           )}

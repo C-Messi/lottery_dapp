@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useWriteContract, useWaitForTransactionReceipt } from "wagmi";
 import { baseSepolia } from "wagmi/chains";
-import { mockCurrentLottery, mockPastLotteries } from "../data/mockData";
+import { mockCurrentLottery } from "../data/mockData";
 import { useCurrentLotteryId, useLotteryInfo, useUserTickets, useCurrentTicketId } from "./useLotteryContract";
 import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from "../contracts/lotteryContract";
 import { useERC20Allowance, useERC20Approve } from "./useERC20";
@@ -38,6 +38,12 @@ export const useLottery = () => {
     hash: buyTicketsHash,
   });
 
+  // Write contract for claiming tickets
+  const { writeContract: writeClaimTickets, data: claimTicketsHash, isPending: isClaimingTickets, error: claimTicketsError } = useWriteContract();
+  const { isLoading: isConfirmingClaim, isSuccess: isClaimConfirmed } = useWaitForTransactionReceipt({
+    hash: claimTicketsHash,
+  });
+
   // Convert user tickets from contract to Ticket format
   const myTickets = useMemo(() => {
     if (!ticketIds || !numbers || !statuses || ticketIds.length === 0) {
@@ -54,9 +60,6 @@ export const useLottery = () => {
       };
     });
   }, [ticketIds, numbers, statuses]);
-
-  // Past lotteries - still using mock for now
-  const [pastLotteries] = useState(mockPastLotteries);
 
   // Update countdown timer - trigger re-render every second
   const [, setTick] = useState(0);
@@ -84,6 +87,14 @@ export const useLottery = () => {
       refetchCurrentTicketId();
     }
   }, [isBuyConfirmed, refetchTickets, refetchLottery, refetchCurrentTicketId]);
+
+  // Refetch tickets when claim is confirmed
+  useEffect(() => {
+    if (isClaimConfirmed) {
+      refetchTickets();
+      refetchLottery();
+    }
+  }, [isClaimConfirmed, refetchTickets, refetchLottery]);
 
   const buyTickets = async (numbers: number[]) => {
     if (!currentLotteryId || numbers.length === 0) {
@@ -138,17 +149,31 @@ export const useLottery = () => {
     });
   };
 
-  const claimTickets = async (_ticketIds: bigint[]) => {
-    // TODO: Implement actual contract call
-    // For now, refetch user tickets after claim
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    refetchTickets();
+  const claimTickets = async (lotteryId: number, ticketIds: bigint[], brackets: number[]) => {
+    if (!lotteryId || ticketIds.length === 0 || brackets.length === 0) {
+      throw new Error("Invalid claim parameters");
+    }
+
+    if (ticketIds.length !== brackets.length) {
+      throw new Error("Ticket IDs and brackets arrays must have the same length");
+    }
+
+    // Convert brackets to uint32 array
+    const bracketArray = brackets.map((b) => Number(b));
+
+    // Call claimTickets on the contract
+    writeClaimTickets({
+      address: LOTTERY_CONTRACT_ADDRESS,
+      abi: LOTTERY_ABI,
+      functionName: "claimTickets",
+      args: [BigInt(lotteryId), ticketIds, bracketArray],
+      chainId: baseSepolia.id,
+    });
   };
 
   return {
     currentLottery,
     myTickets,
-    pastLotteries,
     isLoading,
     buyTickets,
     claimTickets,
@@ -156,6 +181,8 @@ export const useLottery = () => {
     currentTicketId,
     isBuyingTickets: isBuyingTickets || isConfirmingBuy || isApproving || isConfirmingApprove,
     buyTicketsError,
+    isClaimingTickets: isClaimingTickets || isConfirmingClaim,
+    claimTicketsError,
     refetch: () => {
       refetchLotteryId();
       refetchLottery();

@@ -1,23 +1,149 @@
+import { useState, useMemo, useEffect } from "react";
+import { readContract } from "@wagmi/core";
+import { config } from "../main";
+import { baseSepolia } from "wagmi/chains";
 import type { Ticket } from "../types/lottery";
-import { formatTicketNumber } from "../utils/format";
+import { formatTicketNumber, formatPoq, calculateBracket } from "../utils/format";
+import { useUserTickets } from "../hooks/useLotteryContract";
+import { useLotteryInfo } from "../hooks/useLotteryContract";
+import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from "../contracts/lotteryContract";
 import "./MyTickets.css";
 
 interface MyTicketsProps {
   tickets: Ticket[];
-  onClaim: (ticketIds: bigint[]) => void;
+  onClaim: (lotteryId: number, ticketIds: bigint[], brackets: number[]) => void;
+  currentLotteryId?: number;
+  selectedLotteryId?: number;
+  isClaiming?: boolean;
+  claimError?: Error | null;
 }
 
-export const MyTickets = ({ tickets, onClaim }: MyTicketsProps) => {
-  const unclaimedTickets = tickets.filter((t) => !t.claimed);
+export const MyTickets = ({ tickets, onClaim, currentLotteryId, selectedLotteryId, isClaiming, claimError }: MyTicketsProps) => {
+  const [totalReward, setTotalReward] = useState<bigint | undefined>(undefined);
+  const [isCalculating, setIsCalculating] = useState(false);
+  
+  // Use selectedLotteryId from props, fallback to currentLotteryId, then to undefined
+  const effectiveLotteryId = selectedLotteryId !== undefined ? selectedLotteryId : currentLotteryId;
+  
+  // Get tickets for selected lottery
+  const { ticketIds, numbers, statuses, isLoading: isLoadingTickets } = useUserTickets(effectiveLotteryId);
+  
+  // Get lottery info to get winning number
+  const { lottery: selectedLottery } = useLotteryInfo(effectiveLotteryId);
+  
+  // Reset total reward when lottery ID changes
+  useEffect(() => {
+    setTotalReward(undefined);
+  }, [effectiveLotteryId]);
+  
+  // Convert to Ticket format
+  const displayTickets = useMemo(() => {
+    if (effectiveLotteryId === undefined) {
+      return tickets; // Use props tickets if no lottery selected
+    }
+    
+    if (!ticketIds || !numbers || !statuses || ticketIds.length === 0) {
+      return [];
+    }
+    
+    return ticketIds.map((ticketId, index) => {
+      const ticketIdValue = typeof ticketId === "bigint" ? ticketId : BigInt(String(ticketId));
+      const numberValue = typeof numbers[index] === "number" ? numbers[index] : Number(numbers[index]);
+      return {
+        ticketId: ticketIdValue,
+        number: numberValue,
+        claimed: statuses[index] || false,
+      };
+    });
+  }, [effectiveLotteryId, ticketIds, numbers, statuses, tickets]);
+
+  const unclaimedTickets = displayTickets.filter((t) => !t.claimed);
 
   const handleClaim = () => {
-    const ticketIds = unclaimedTickets.map((t) => t.ticketId);
-    if (ticketIds.length > 0) {
-      onClaim(ticketIds);
+    if (!effectiveLotteryId || !selectedLottery || unclaimedTickets.length === 0) {
+      return;
+    }
+
+    const winningNumber = selectedLottery.finalNumber;
+    if (winningNumber === 0) {
+      // Cannot claim if lottery hasn't ended or no winning number
+      return;
+    }
+
+    // Calculate bracket for each ticket and filter out tickets with no match (bracket = -1)
+    const ticketsToClaim: Array<{ ticketId: bigint; bracket: number }> = [];
+    for (const ticket of unclaimedTickets) {
+      const bracket = calculateBracket(ticket.number, winningNumber);
+      if (bracket >= 0) {
+        // bracket is 0-5 for 1-6 matches
+        ticketsToClaim.push({ ticketId: ticket.ticketId, bracket });
+      }
+    }
+
+    if (ticketsToClaim.length === 0) {
+      // No winning tickets to claim
+      return;
+    }
+
+    const ticketIds = ticketsToClaim.map((t) => t.ticketId);
+    const brackets = ticketsToClaim.map((t) => t.bracket);
+    onClaim(effectiveLotteryId, ticketIds, brackets);
+  };
+
+  const handleCalculateRewards = async () => {
+    if (!effectiveLotteryId || !selectedLottery || displayTickets.length === 0) {
+      return;
+    }
+
+    setIsCalculating(true);
+    setTotalReward(undefined);
+
+    try {
+      const winningNumber = selectedLottery.finalNumber;
+      if (winningNumber === 0) {
+        setTotalReward(BigInt(0));
+        setIsCalculating(false);
+        return;
+      }
+
+      let total = BigInt(0);
+
+      // Calculate reward for each ticket
+      for (const ticket of displayTickets) {
+        const bracket = calculateBracket(ticket.number, winningNumber);
+        
+        if (bracket >= 0) {
+          // bracket is 0-5 for 1-6 matches
+          // Call viewRewardsForTicketId for each ticket
+          try {
+            const reward = await readContract(config, {
+              address: LOTTERY_CONTRACT_ADDRESS,
+              abi: LOTTERY_ABI,
+              functionName: "viewRewardsForTicketId",
+              args: [BigInt(effectiveLotteryId), ticket.ticketId, bracket],
+              chainId: baseSepolia.id,
+            });
+
+            if (reward) {
+              const rewardValue = typeof reward === "bigint" ? reward : BigInt(String(reward));
+              total += rewardValue;
+            }
+          } catch (error) {
+            console.error(`Error calculating reward for ticket ${ticket.ticketId}:`, error);
+          }
+        }
+      }
+
+      setTotalReward(total);
+    } catch (error) {
+      console.error("Error calculating total rewards:", error);
+      setTotalReward(BigInt(0));
+    } finally {
+      setIsCalculating(false);
     }
   };
 
-  if (tickets.length === 0) {
+  if (displayTickets.length === 0 && effectiveLotteryId === undefined) {
     return (
       <div className="my-tickets">
         <h3>My Tickets</h3>
@@ -32,28 +158,68 @@ export const MyTickets = ({ tickets, onClaim }: MyTicketsProps) => {
   return (
     <div className="my-tickets">
       <div className="my-tickets-header">
-        <h3>My Tickets ({tickets.length})</h3>
-        {unclaimedTickets.length > 0 && (
-          <button className="claim-button" onClick={handleClaim}>
-            Claim All ({unclaimedTickets.length})
-          </button>
+        <h3>My Tickets ({displayTickets.length})</h3>
+        <div className="header-buttons">
+          {unclaimedTickets.length > 0 && (
+            <button 
+              className="claim-button" 
+              onClick={handleClaim}
+              disabled={isClaiming || !effectiveLotteryId || !selectedLottery || selectedLottery.finalNumber === 0}
+            >
+              {isClaiming ? "Claiming..." : `Claim All (${unclaimedTickets.length})`}
+            </button>
+          )}
+        </div>
+        {claimError && (
+          <div className="error-message" style={{ color: "#ef4444", marginTop: "8px", fontSize: "14px" }}>
+            Claim failed: {claimError.message}
+          </div>
         )}
       </div>
 
-      <div className="tickets-grid">
-        {tickets.map((ticket) => (
-          <div
-            key={ticket.ticketId.toString()}
-            className={`ticket-card ${ticket.claimed ? "claimed" : ""}`}
+      {effectiveLotteryId !== undefined && selectedLottery && selectedLottery.finalNumber > 0 && (
+        <div className="lottery-selector-section">
+          <button
+            className="calculate-rewards-button"
+            onClick={handleCalculateRewards}
+            disabled={isCalculating || displayTickets.length === 0}
           >
-            <div className="ticket-id">#{ticket.ticketId.toString()}</div>
-            <div className="ticket-number">{formatTicketNumber(ticket.number)}</div>
-            <div className={`ticket-status ${ticket.claimed ? "claimed" : "active"}`}>
-              {ticket.claimed ? "Claimed" : "Active"}
+            {isCalculating ? "Calculating..." : "Calculate Total Rewards"}
+          </button>
+        </div>
+      )}
+
+      {totalReward !== undefined && (
+        <div className="total-rewards">
+          <div className="total-rewards-label">Total Rewards:</div>
+          <div className="total-rewards-amount">{formatPoq(totalReward)}</div>
+        </div>
+      )}
+
+      {isLoadingTickets ? (
+        <div className="empty-tickets">
+          <p>Loading tickets...</p>
+        </div>
+      ) : displayTickets.length === 0 ? (
+        <div className="empty-tickets">
+          <p>No tickets found for this lottery.</p>
+        </div>
+      ) : (
+        <div className="tickets-grid">
+          {displayTickets.map((ticket) => (
+            <div
+              key={ticket.ticketId.toString()}
+              className={`ticket-card ${ticket.claimed ? "claimed" : ""}`}
+            >
+              <div className="ticket-id">#{ticket.ticketId.toString()}</div>
+              <div className="ticket-number">{formatTicketNumber(ticket.number)}</div>
+              <div className={`ticket-status ${ticket.claimed ? "claimed" : "active"}`}>
+                {ticket.claimed ? "Claimed" : "Active"}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

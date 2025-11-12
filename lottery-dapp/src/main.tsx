@@ -14,7 +14,7 @@ import App from "./App";
 const queryClient = new QueryClient();
 
 // 这里创建 wagmi + rainbowkit 的配置
-const config = getDefaultConfig({
+export const config = getDefaultConfig({
   appName: "My Lottery DApp",
   projectId: "YOUR_WALLETCONNECT_PROJECT_ID", // 在 WalletConnect Cloud 申请
   chains: [mainnet, baseSepolia],
