@@ -3,6 +3,7 @@ import { readContract } from "@wagmi/core";
 import { config } from "../main";
 import { baseSepolia } from "wagmi/chains";
 import type { Ticket } from "../types/lottery";
+import { LotteryStatus } from "../types/lottery";
 import { formatTicketNumber, formatPoq, calculateBracket } from "../utils/format";
 import { useUserTickets } from "../hooks/useLotteryContract";
 import { useLotteryInfo } from "../hooks/useLotteryContract";
@@ -58,9 +59,22 @@ export const MyTickets = ({ tickets, onClaim, currentLotteryId, selectedLotteryI
   }, [effectiveLotteryId, ticketIds, numbers, statuses, tickets]);
 
   const unclaimedTickets = displayTickets.filter((t) => !t.claimed);
+  
+  // Calculate winning tickets (unclaimed tickets with bracket >= 0)
+  const unclaimedWinningTickets = useMemo(() => {
+    if (!selectedLottery || selectedLottery.finalNumber === 0) {
+      return [];
+    }
+    
+    const winningNumber = selectedLottery.finalNumber;
+    return unclaimedTickets.filter((ticket) => {
+      const bracket = calculateBracket(ticket.number, winningNumber);
+      return bracket >= 0; // bracket >= 0 means winning ticket
+    });
+  }, [unclaimedTickets, selectedLottery]);
 
   const handleClaim = () => {
-    if (!effectiveLotteryId || !selectedLottery || unclaimedTickets.length === 0) {
+    if (!effectiveLotteryId || !selectedLottery || unclaimedWinningTickets.length === 0) {
       return;
     }
 
@@ -70,9 +84,9 @@ export const MyTickets = ({ tickets, onClaim, currentLotteryId, selectedLotteryI
       return;
     }
 
-    // Calculate bracket for each ticket and filter out tickets with no match (bracket = -1)
+    // Calculate bracket for each winning ticket
     const ticketsToClaim: Array<{ ticketId: bigint; bracket: number }> = [];
-    for (const ticket of unclaimedTickets) {
+    for (const ticket of unclaimedWinningTickets) {
       const bracket = calculateBracket(ticket.number, winningNumber);
       if (bracket >= 0) {
         // bracket is 0-5 for 1-6 matches
@@ -88,6 +102,28 @@ export const MyTickets = ({ tickets, onClaim, currentLotteryId, selectedLotteryI
     const ticketIds = ticketsToClaim.map((t) => t.ticketId);
     const brackets = ticketsToClaim.map((t) => t.bracket);
     onClaim(effectiveLotteryId, ticketIds, brackets);
+  };
+  
+  // Get ticket status text based on lottery status and bracket
+  const getTicketStatus = (ticket: Ticket): { text: string; className: string } => {
+    if (ticket.claimed) {
+      return { text: "Claimed", className: "claimed" };
+    }
+    
+    // If lottery is claimable, check if ticket is winning
+    if (selectedLottery && selectedLottery.status === LotteryStatus.Claimable && selectedLottery.finalNumber > 0) {
+      const bracket = calculateBracket(ticket.number, selectedLottery.finalNumber);
+      if (bracket < 0) {
+        // No match - unlucky
+        return { text: "UNLUCKY", className: "unlucky" };
+      } else {
+        // Winning ticket
+        return { text: "Active", className: "active" };
+      }
+    }
+    
+    // Default: active
+    return { text: "Active", className: "active" };
   };
 
   const handleCalculateRewards = async () => {
@@ -160,13 +196,13 @@ export const MyTickets = ({ tickets, onClaim, currentLotteryId, selectedLotteryI
       <div className="my-tickets-header">
         <h3>My Tickets ({displayTickets.length})</h3>
         <div className="header-buttons">
-          {unclaimedTickets.length > 0 && (
+          {unclaimedWinningTickets.length > 0 && (
             <button 
               className="claim-button" 
               onClick={handleClaim}
               disabled={isClaiming || !effectiveLotteryId || !selectedLottery || selectedLottery.finalNumber === 0}
             >
-              {isClaiming ? "Claiming..." : `Claim All (${unclaimedTickets.length})`}
+              {isClaiming ? "Claiming..." : `Claim All (${unclaimedWinningTickets.length})`}
             </button>
           )}
         </div>
@@ -206,18 +242,21 @@ export const MyTickets = ({ tickets, onClaim, currentLotteryId, selectedLotteryI
         </div>
       ) : (
         <div className="tickets-grid">
-          {displayTickets.map((ticket) => (
-            <div
-              key={ticket.ticketId.toString()}
-              className={`ticket-card ${ticket.claimed ? "claimed" : ""}`}
-            >
-              <div className="ticket-id">#{ticket.ticketId.toString()}</div>
-              <div className="ticket-number">{formatTicketNumber(ticket.number)}</div>
-              <div className={`ticket-status ${ticket.claimed ? "claimed" : "active"}`}>
-                {ticket.claimed ? "Claimed" : "Active"}
+          {displayTickets.map((ticket) => {
+            const status = getTicketStatus(ticket);
+            return (
+              <div
+                key={ticket.ticketId.toString()}
+                className={`ticket-card ${ticket.claimed ? "claimed" : ""} ${status.className === "unlucky" ? "unlucky" : ""}`}
+              >
+                <div className="ticket-id">#{ticket.ticketId.toString()}</div>
+                <div className="ticket-number">{formatTicketNumber(ticket.number)}</div>
+                <div className={`ticket-status ${status.className}`}>
+                  {status.text}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

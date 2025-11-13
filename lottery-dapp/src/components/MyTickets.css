@@ -108,6 +108,16 @@
   color: #fff;
 }
 
+.ticket-status.unlucky {
+  background: #ef4444;
+  color: #fff;
+}
+
+.ticket-card.unlucky {
+  opacity: 0.7;
+  border-color: #ef4444;
+}
+
 .header-buttons {
   display: flex;
   gap: 12px;

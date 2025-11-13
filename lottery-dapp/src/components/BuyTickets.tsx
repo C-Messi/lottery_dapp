@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Lottery } from "../types/lottery";
+import { LotteryStatus } from "../types/lottery";
 import { formatPoq, formatTicketNumber } from "../utils/format";
 import "./BuyTickets.css";
 
@@ -15,6 +16,8 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
   const [ticketNumbers, setTicketNumbers] = useState<number[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  const isOpen = lottery.status === LotteryStatus.Open;
 
   const generateRandomNumber = (): number => {
     // Generate a 6-digit random number (000000-999999)
@@ -66,7 +69,7 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
         <div className="count-controls">
           <button
             onClick={() => setTicketCount(Math.max(1, ticketCount - 1))}
-            disabled={ticketCount <= 1}
+            disabled={ticketCount <= 1 || !isOpen}
           >
             -
           </button>
@@ -76,10 +79,11 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
             max="100"
             value={ticketCount}
             onChange={(e) => setTicketCount(Math.max(1, Math.min(100, parseInt(e.target.value) || 1)))}
+            disabled={!isOpen}
           />
           <button
             onClick={() => setTicketCount(Math.min(100, ticketCount + 1))}
-            disabled={ticketCount >= 100}
+            disabled={ticketCount >= 100 || !isOpen}
           >
             +
           </button>
@@ -91,7 +95,7 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
           <span>Your Ticket Numbers</span>
           <button
             onClick={generateRandomTickets}
-            disabled={isGenerating}
+            disabled={isGenerating || !isOpen}
             className="generate-btn"
           >
             {isGenerating ? "Generating..." : "Generate Random"}
@@ -141,10 +145,15 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
         </div>
       )}
 
+      {!isOpen && (
+        <div className="error-message" style={{ color: "#f59e0b", marginTop: "10px", textAlign: "center" }}>
+          Tickets can only be purchased when the lottery is Open
+        </div>
+      )}
       <button
         className="buy-button"
         onClick={handleBuy}
-        disabled={ticketNumbers.length !== ticketCount || isBuyingTickets}
+        disabled={!isOpen || ticketNumbers.length !== ticketCount || isBuyingTickets}
       >
         {isBuyingTickets ? "Processing..." : `Buy ${ticketCount} Ticket${ticketCount > 1 ? "s" : ""}`}
       </button>
