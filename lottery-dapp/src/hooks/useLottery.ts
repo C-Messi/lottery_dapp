@@ -1,9 +1,9 @@
 import { useState, useEffect, useMemo } from "react";
 import { useWriteContract, useWaitForTransactionReceipt } from "wagmi";
-import { baseSepolia } from "wagmi/chains";
 import { mockCurrentLottery } from "../data/mockData";
 import { useCurrentLotteryId, useLotteryInfo, useUserTickets, useCurrentTicketId } from "./useLotteryContract";
 import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from "../contracts/lotteryContract";
+import { contractConfig } from "../config/contracts";
 import { useERC20Allowance, useERC20Approve } from "./useERC20";
 
 export const useLottery = () => {
@@ -145,7 +145,7 @@ export const useLottery = () => {
       abi: LOTTERY_ABI,
       functionName: "buyTickets",
       args: [BigInt(currentLotteryId), ticketNumbers],
-      chainId: baseSepolia.id,
+      chainId: contractConfig.chainId,
     });
   };
 
@@ -167,7 +167,7 @@ export const useLottery = () => {
       abi: LOTTERY_ABI,
       functionName: "claimTickets",
       args: [BigInt(lotteryId), ticketIds, bracketArray],
-      chainId: baseSepolia.id,
+      chainId: contractConfig.chainId,
     });
   };
 

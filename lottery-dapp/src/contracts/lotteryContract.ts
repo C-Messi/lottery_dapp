@@ -1,4 +1,5 @@
-export const LOTTERY_CONTRACT_ADDRESS = "0x27311b603707404b8ebaAb5c5E01a5Aa78A400a0" as const;
+// Contract address is now imported from config
+export { LOTTERY_CONTRACT_ADDRESS } from "../config/contracts";
 
 export const LOTTERY_ABI = [
   {

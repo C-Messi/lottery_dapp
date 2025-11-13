@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { readContract } from "@wagmi/core";
 import { config } from "../main";
-import { baseSepolia } from "wagmi/chains";
+import { contractConfig } from "../config/contracts";
 import type { Ticket } from "../types/lottery";
 import { LotteryStatus } from "../types/lottery";
 import { formatTicketNumber, formatPoq, calculateBracket } from "../utils/format";
@@ -157,7 +157,7 @@ export const MyTickets = ({ tickets, onClaim, currentLotteryId, selectedLotteryI
               abi: LOTTERY_ABI,
               functionName: "viewRewardsForTicketId",
               args: [BigInt(effectiveLotteryId), ticket.ticketId, bracket],
-              chainId: baseSepolia.id,
+              chainId: contractConfig.chainId,
             });
 
             if (reward) {

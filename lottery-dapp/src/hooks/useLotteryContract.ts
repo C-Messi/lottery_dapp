@@ -1,6 +1,6 @@
 import { useReadContract, useAccount } from "wagmi";
 import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from "../contracts/lotteryContract";
-import { baseSepolia } from "wagmi/chains";
+import { contractConfig } from "../config/contracts";
 import type { Lottery } from "../types/lottery";
 import { LotteryStatus } from "../types/lottery";
 
@@ -51,7 +51,7 @@ export const useCurrentLotteryId = () => {
     address: LOTTERY_CONTRACT_ADDRESS,
     abi: LOTTERY_ABI,
     functionName: "viewCurrentLotteryId",
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
   });
 
   return {
@@ -69,7 +69,7 @@ export const useLotteryInfo = (lotteryId: number | undefined) => {
     abi: LOTTERY_ABI,
     functionName: "viewLottery",
     args: lotteryId !== undefined ? [BigInt(lotteryId)] : undefined,
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
     query: {
       enabled: lotteryId !== undefined,
     },
@@ -89,7 +89,7 @@ export const useCurrentTicketId = () => {
     address: LOTTERY_CONTRACT_ADDRESS,
     abi: LOTTERY_ABI,
     functionName: "currentTicketId",
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
   });
 
   return {
@@ -109,7 +109,7 @@ export const useUserTickets = (lotteryId: number | undefined, cursor: bigint = B
     abi: LOTTERY_ABI,
     functionName: "viewUserInfoForLotteryId",
     args: address && lotteryId !== undefined ? [address, BigInt(lotteryId), cursor, size] : undefined,
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
     query: {
       enabled: !!address && lotteryId !== undefined,
     },
@@ -140,7 +140,7 @@ export const useTicketReward = (
       lotteryId !== undefined && ticketId !== undefined && bracket !== undefined
         ? [BigInt(lotteryId), ticketId, bracket]
         : undefined,
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
     query: {
       enabled: lotteryId !== undefined && ticketId !== undefined && bracket !== undefined,
     },

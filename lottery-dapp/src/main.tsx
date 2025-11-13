@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { WagmiProvider, createConfig, http } from "wagmi";
-import { mainnet, baseSepolia } from "wagmi/chains";
+import { WagmiProvider, http } from "wagmi";
+import { mainnet, baseSepolia, bscTestnet } from "wagmi/chains";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   getDefaultConfig,
@@ -14,13 +14,16 @@ import App from "./App";
 const queryClient = new QueryClient();
 
 // 这里创建 wagmi + rainbowkit 的配置
+// To change the chain, update TARGET_CHAIN_ID in config/contracts.ts
+// and import/add the corresponding chain object here
 export const config = getDefaultConfig({
-  appName: "My Lottery DApp",
+  appName: "PoqLottery DApp",
   projectId: "YOUR_WALLETCONNECT_PROJECT_ID", // 在 WalletConnect Cloud 申请
-  chains: [mainnet, baseSepolia],
+  chains: [mainnet, baseSepolia, bscTestnet], // Add your target chain here
   transports: {
     [mainnet.id]: http(),
-    [baseSepolia.id]: http(),
+    [baseSepolia.id]: http(), // Add transport for your target chain here
+    [bscTestnet.id]: http(), // BSC Testnet transport
   },
 });
 

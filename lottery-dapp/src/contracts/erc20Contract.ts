@@ -1,4 +1,5 @@
-export const ERC20_CONTRACT_ADDRESS = "0x33eE6EFdaf6D09d97Ba9E63e3dE400DeC06d927e" as const;
+// Contract address is now imported from config
+export { ERC20_CONTRACT_ADDRESS } from "../config/contracts";
 
 export const ERC20_ABI = [
   {

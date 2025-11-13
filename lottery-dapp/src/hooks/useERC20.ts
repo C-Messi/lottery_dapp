@@ -1,6 +1,6 @@
 import { useReadContract, useWriteContract, useAccount, useWaitForTransactionReceipt } from "wagmi";
 import { ERC20_CONTRACT_ADDRESS, ERC20_ABI } from "../contracts/erc20Contract";
-import { baseSepolia } from "wagmi/chains";
+import { contractConfig } from "../config/contracts";
 
 // Hook to get ERC20 token balance
 export const useERC20Balance = () => {
@@ -11,7 +11,7 @@ export const useERC20Balance = () => {
     abi: ERC20_ABI,
     functionName: "balanceOf",
     args: address ? [address] : undefined,
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
     query: {
       enabled: !!address,
     },
@@ -21,14 +21,14 @@ export const useERC20Balance = () => {
     address: ERC20_CONTRACT_ADDRESS,
     abi: ERC20_ABI,
     functionName: "decimals",
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
   });
 
   const { data: symbol } = useReadContract({
     address: ERC20_CONTRACT_ADDRESS,
     abi: ERC20_ABI,
     functionName: "symbol",
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
   });
 
   return {
@@ -50,7 +50,7 @@ export const useERC20Allowance = (spender: string | undefined) => {
     abi: ERC20_ABI,
     functionName: "allowance",
     args: address && spender ? [address, spender] : undefined,
-    chainId: baseSepolia.id,
+    chainId: contractConfig.chainId,
     query: {
       enabled: !!address && !!spender,
     },
@@ -77,7 +77,7 @@ export const useERC20Approve = () => {
       abi: ERC20_ABI,
       functionName: "approve",
       args: [spender, amount],
-      chainId: baseSepolia.id,
+      chainId: contractConfig.chainId,
     });
   };
 
