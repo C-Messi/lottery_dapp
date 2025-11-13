@@ -1,0 +1,225 @@
+import { useState } from "react";
+import { useAdmin } from "../hooks/useAdmin";
+import { useERC20Balance, useERC20Allowance, useERC20Approve } from "../hooks/useERC20";
+import { LOTTERY_CONTRACT_ADDRESS } from "../contracts/lotteryContract";
+import { formatPoq, parsePoq, formatAddress } from "../utils/format";
+import "./AdminPanel.css";
+
+export const AdminPanel = () => {
+  const {
+    injectFunds,
+    setOperatorAndTreasuryAndInjectorAddresses,
+    setMinAndMaxTicketPrice,
+    setMaxNumberTicketsPerBuy,
+    isPending,
+    isConfirming,
+    isConfirmed,
+    error,
+  } = useAdmin();
+
+  const { balance, symbol, decimals } = useERC20Balance();
+  const { allowance, refetch: refetchAllowance } = useERC20Allowance(LOTTERY_CONTRACT_ADDRESS);
+  const { approve, isPending: isApproving, isConfirmed: isApproveConfirmed } = useERC20Approve();
+
+  const [injectLotteryId, setInjectLotteryId] = useState("");
+  const [injectAmount, setInjectAmount] = useState("");
+  const [operatorAddress, setOperatorAddress] = useState("");
+  const [treasuryAddress, setTreasuryAddress] = useState("");
+  const [injectorAddress, setInjectorAddress] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [maxTickets, setMaxTickets] = useState("");
+
+  const handleInjectFunds = async () => {
+    if (!injectLotteryId || !injectAmount) return;
+    const amount = parsePoq(injectAmount, decimals);
+    await injectFunds(Number(injectLotteryId), amount);
+    setInjectLotteryId("");
+    setInjectAmount("");
+  };
+
+  const handleSetAddresses = async () => {
+    if (!operatorAddress || !treasuryAddress || !injectorAddress) return;
+    await setOperatorAndTreasuryAndInjectorAddresses(
+      operatorAddress as `0x${string}`,
+      treasuryAddress as `0x${string}`,
+      injectorAddress as `0x${string}`
+    );
+    setOperatorAddress("");
+    setTreasuryAddress("");
+    setInjectorAddress("");
+  };
+
+  const handleSetPriceRange = async () => {
+    if (!minPrice || !maxPrice) return;
+    const min = parsePoq(minPrice, decimals);
+    const max = parsePoq(maxPrice, decimals);
+    await setMinAndMaxTicketPrice(min, max);
+    setMinPrice("");
+    setMaxPrice("");
+  };
+
+  const handleSetMaxTickets = async () => {
+    if (!maxTickets) return;
+    await setMaxNumberTicketsPerBuy(Number(maxTickets));
+    setMaxTickets("");
+  };
+
+  const handleApprove = async () => {
+    const maxAmount = BigInt("0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+    await approve(LOTTERY_CONTRACT_ADDRESS, maxAmount);
+    setTimeout(() => refetchAllowance(), 2000);
+  };
+
+  const needsApproval = allowance < BigInt(10 ** 30); // Check if allowance is very small
+
+  return (
+    <div className="admin-panel">
+      <h2>Admin Functions</h2>
+
+      <div className="balance-section">
+        <div className="balance-info">
+          <span>Your {symbol} Balance:</span>
+          <span className="balance-value">{formatPoq(balance, decimals)} {symbol}</span>
+        </div>
+        {needsApproval && (
+          <button
+            className="approve-button"
+            onClick={handleApprove}
+            disabled={isApproving}
+          >
+            {isApproving ? "Approving..." : `Approve ${symbol} for Contract`}
+          </button>
+        )}
+        {!needsApproval && (
+          <div className="approved-badge">✓ Approved</div>
+        )}
+      </div>
+
+      <div className="admin-section">
+        <h3>Inject Funds</h3>
+        <div className="form-group">
+          <label>Lottery ID:</label>
+          <input
+            type="number"
+            value={injectLotteryId}
+            onChange={(e) => setInjectLotteryId(e.target.value)}
+            placeholder="Enter lottery ID"
+          />
+        </div>
+        <div className="form-group">
+          <label>Amount ({symbol}):</label>
+          <input
+            type="text"
+            value={injectAmount}
+            onChange={(e) => setInjectAmount(e.target.value)}
+            placeholder="Enter amount"
+          />
+        </div>
+        <button
+          onClick={handleInjectFunds}
+          disabled={isPending || isConfirming || !injectLotteryId || !injectAmount}
+        >
+          {isPending || isConfirming ? "Processing..." : "Inject Funds"}
+        </button>
+      </div>
+
+      <div className="admin-section">
+        <h3>Set Addresses</h3>
+        <div className="form-group">
+          <label>Operator Address:</label>
+          <input
+            type="text"
+            value={operatorAddress}
+            onChange={(e) => setOperatorAddress(e.target.value)}
+            placeholder="0x..."
+          />
+        </div>
+        <div className="form-group">
+          <label>Treasury Address:</label>
+          <input
+            type="text"
+            value={treasuryAddress}
+            onChange={(e) => setTreasuryAddress(e.target.value)}
+            placeholder="0x..."
+          />
+        </div>
+        <div className="form-group">
+          <label>Injector Address:</label>
+          <input
+            type="text"
+            value={injectorAddress}
+            onChange={(e) => setInjectorAddress(e.target.value)}
+            placeholder="0x..."
+          />
+        </div>
+        <button
+          onClick={handleSetAddresses}
+          disabled={isPending || isConfirming || !operatorAddress || !treasuryAddress || !injectorAddress}
+        >
+          {isPending || isConfirming ? "Processing..." : "Set Addresses"}
+        </button>
+      </div>
+
+      <div className="admin-section">
+        <h3>Set Ticket Price Range</h3>
+        <div className="form-group">
+          <label>Min Price ({symbol}):</label>
+          <input
+            type="text"
+            value={minPrice}
+            onChange={(e) => setMinPrice(e.target.value)}
+            placeholder="Enter min price"
+          />
+        </div>
+        <div className="form-group">
+          <label>Max Price ({symbol}):</label>
+          <input
+            type="text"
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(e.target.value)}
+            placeholder="Enter max price"
+          />
+        </div>
+        <button
+          onClick={handleSetPriceRange}
+          disabled={isPending || isConfirming || !minPrice || !maxPrice}
+        >
+          {isPending || isConfirming ? "Processing..." : "Set Price Range"}
+        </button>
+      </div>
+
+      <div className="admin-section">
+        <h3>Set Max Tickets Per Buy</h3>
+        <div className="form-group">
+          <label>Max Tickets:</label>
+          <input
+            type="number"
+            value={maxTickets}
+            onChange={(e) => setMaxTickets(e.target.value)}
+            placeholder="Enter max tickets"
+          />
+        </div>
+        <button
+          onClick={handleSetMaxTickets}
+          disabled={isPending || isConfirming || !maxTickets}
+        >
+          {isPending || isConfirming ? "Processing..." : "Set Max Tickets"}
+        </button>
+      </div>
+
+      {error && (
+        <div className="error-message">
+          Error: {error.message}
+        </div>
+      )}
+
+      {isConfirmed && (
+        <div className="success-message">
+          Transaction confirmed!
+        </div>
+      )}
+    </div>
+  );
+};
+

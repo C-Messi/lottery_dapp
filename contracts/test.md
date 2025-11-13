@@ -1,5 +1,3 @@
 # ERC20代币测试
-Base Sepolia
-address: 0x33eE6EFdaf6D09d97Ba9E63e3dE400DeC06d927e
 
-测试查询balanceOf即可
+POQ 彩票代币

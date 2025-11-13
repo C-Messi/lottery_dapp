@@ -1,6 +1,4 @@
 ## PoqLottery
-Base Sepolia
-address: 0x27311b603707404b8ebaAb5c5E01a5Aa78A400a0
 
 #### Main Functions:
 
