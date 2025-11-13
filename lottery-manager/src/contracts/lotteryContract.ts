@@ -91,6 +91,7 @@ export const LOTTERY_ABI = [
     inputs: [
       { internalType: "uint256", name: "_endTime", type: "uint256" },
       { internalType: "uint256", name: "_priceTicketInCake", type: "uint256" },
+      { internalType: "uint256", name: "_discountDivisor", type: "uint256" },
       { internalType: "uint256[6]", name: "_rewardsBreakdown", type: "uint256[6]" },
       { internalType: "uint256", name: "_treasuryFee", type: "uint256" },
     ],

@@ -14,6 +14,7 @@ export const useOperator = () => {
   const startLottery = async (
     endTime: bigint,
     priceTicketInPoq: bigint,
+    discountDivisor: bigint,
     rewardsBreakdown: bigint[],
     treasuryFee: bigint
   ) => {
@@ -25,7 +26,7 @@ export const useOperator = () => {
       address: LOTTERY_CONTRACT_ADDRESS,
       abi: LOTTERY_ABI,
       functionName: "startLottery",
-      args: [endTime, priceTicketInPoq, rewardsBreakdown, treasuryFee],
+      args: [endTime, priceTicketInPoq, discountDivisor, rewardsBreakdown, treasuryFee],
       chainId: contractConfig.chainId,
     });
   };

@@ -9,7 +9,7 @@
 - `setMaxNumberTicketsPerBuy(uint256 _maxNumberTicketsPerBuy)`: Sets the maximum number of tickets a user can buy in a single transaction.
 
 **Operator Functions:**
-- `startLottery(uint256 _endTime, uint256 _priceTicketInCake, uint256[6] calldata _rewardsBreakdown, uint256 _treasuryFee)`: Starts a new lottery round with specified parameters including end time, ticket price, reward breakdown, and treasury fee.
+- `startLottery(uint256 _endTime, uint256 _priceTicketInCake, uint256 _discountDivisor, uint256[6] calldata _rewardsBreakdown, uint256 _treasuryFee)`: Starts a new lottery round with specified parameters including end time, ticket price, reward breakdown, and treasury fee.
 - `closeLottery(uint256 _lotteryId)`: Closes an active lottery after its end time and requests random number generation for the winning number.
 - `drawFinalNumberAndMakeLotteryClaimable(uint256 _lotteryId, bool _autoInjection)`: Draws the final winning number, calculates rewards for each bracket, and makes the lottery claimable.
 

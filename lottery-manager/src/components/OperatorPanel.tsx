@@ -23,8 +23,9 @@ export const OperatorPanel = () => {
 
   const [endTime, setEndTime] = useState("");
   const [priceTicket, setPriceTicket] = useState("");
-  const [rewardsBreakdown, setRewardsBreakdown] = useState(["0", "0", "0", "0", "0", "0"]);
-  const [treasuryFee, setTreasuryFee] = useState("");
+  const [discountDivisor, setDiscountDivisor] = useState("300");
+  const [rewardsBreakdown, setRewardsBreakdown] = useState(["2.5", "3.75", "6.25", "12.5", "25", "50"]);
+  const [treasuryFee, setTreasuryFee] = useState("20");
   const [lotteryId, setLotteryId] = useState("");
   const [autoInjection, setAutoInjection] = useState(false);
 
@@ -42,7 +43,7 @@ export const OperatorPanel = () => {
   }, [currentLotteryId]);
 
   const handleStartLottery = async () => {
-    if (!endTime || !priceTicket || !treasuryFee) return;
+    if (!endTime || !priceTicket || !discountDivisor || !treasuryFee) return;
     
     // Convert date string to Unix timestamp (seconds)
     const endTimestamp = BigInt(Math.floor(new Date(endTime).getTime() / 1000));
@@ -53,11 +54,18 @@ export const OperatorPanel = () => {
     const multiplier = BigInt(10 ** decimals);
     const price = BigInt(Math.floor(priceValue * Number(multiplier)));
     
+    // Convert discount divisor: user input as number
+    const discountValue = parseFloat(discountDivisor);
+    if (isNaN(discountValue)) return;
+    const discount = BigInt(Math.floor(discountValue));
+    
     // Convert rewards breakdown: user input percentage * 100 (e.g., 20% -> 2000 basis points)
-    const breakdown = rewardsBreakdown.map((r) => {
+    // Ensure all values are bigint, not strings
+    const breakdown: bigint[] = rewardsBreakdown.map((r) => {
       const percentage = parseFloat(r);
       if (isNaN(percentage)) return BigInt(0);
-      return BigInt(Math.floor(percentage * 100)); // Convert percentage to basis points
+      const basisPoints = Math.floor(percentage * 100);
+      return BigInt(basisPoints); // Convert percentage to basis points
     });
     
     // Convert treasury fee: user input percentage * 100 (e.g., 20% -> 2000 basis points)
@@ -65,11 +73,12 @@ export const OperatorPanel = () => {
     if (isNaN(feePercentage)) return;
     const fee = BigInt(Math.floor(feePercentage * 100)); // Convert percentage to basis points
 
-    await startLottery(endTimestamp, price, breakdown, fee);
+    await startLottery(endTimestamp, price, discount, breakdown, fee);
     setEndTime("");
     setPriceTicket("");
-    setTreasuryFee("");
-    setRewardsBreakdown(["0", "0", "0", "0", "0", "0"]);
+    setDiscountDivisor("300");
+    setTreasuryFee("20");
+    setRewardsBreakdown(["2.5", "3.75", "6.25", "12.5", "25", "50"]);
     setTimeout(() => {
       refetchLotteryId();
       refetchLottery();
@@ -188,6 +197,17 @@ export const OperatorPanel = () => {
           <small>Will be multiplied by 10^{decimals || 18} automatically (Token decimals: {decimals || 18})</small>
         </div>
         <div className="form-group">
+          <label>Discount Divisor:</label>
+          <input
+            type="number"
+            step="1"
+            value={discountDivisor}
+            onChange={(e) => setDiscountDivisor(e.target.value)}
+            placeholder="Enter discount divisor (e.g., 300)"
+          />
+          <small>Minimum value: {CONSTANTS.MIN_DISCOUNT_DIVISOR} (used for calculating bulk ticket discounts)</small>
+        </div>
+        <div className="form-group">
           <label>Rewards Breakdown (6 values, in percentage %):</label>
           <div className="rewards-inputs">
             {rewardsBreakdown.map((value, index) => (
@@ -218,12 +238,12 @@ export const OperatorPanel = () => {
           />
           <small>Enter percentage (e.g., 5 for 5%). Will be converted to basis points (500) automatically.</small>
         </div>
-        <button
-          onClick={handleStartLottery}
-          disabled={isPending || isConfirming || !endTime || !priceTicket || !treasuryFee}
-        >
-          {isPending || isConfirming ? "Processing..." : "Start Lottery"}
-        </button>
+            <button
+              onClick={handleStartLottery}
+              disabled={isPending || isConfirming || !endTime || !priceTicket || !discountDivisor || !treasuryFee}
+            >
+              {isPending || isConfirming ? "Processing..." : "Start Lottery"}
+            </button>
       </div>
 
       <div className="operator-section">

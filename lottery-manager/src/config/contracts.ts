@@ -44,6 +44,30 @@ export const ERC20_CONTRACT_ADDRESS = "0x33eE6EFdaf6D09d97Ba9E63e3dE400DeC06d927
 // export const ERC20_CONTRACT_ADDRESS = "0x5d2803cf9e86d28a9a98f4864858145e4d6c188b" as const; // BSC Testnet
 
 // ============================================
+// Random Generator Contract Addresses
+// ============================================
+
+/**
+ * Mock Random Generator Contract Address (Base Sepolia)
+ * Update this when deploying to a different address
+ */
+export const MOCK_RANDOM_CONTRACT_ADDRESS = "0x648d451def5a346541a7a3d87a824f07f9c72d26" as const; // Base Sepolia - Update with actual address
+export const MOCK_RANDOM_CHAIN_ID = 84532; // Base Sepolia
+
+/**
+ * Chainlink Random Generator Contract Address (BSC Testnet)
+ * Update this when deploying to a different address
+ */
+export const CHAINLINK_RANDOM_CONTRACT_ADDRESS = "0xa5934ac93475247c1f5d787cc7521e887fe0686d" as const; // BSC Testnet - Update with actual address
+export const CHAINLINK_RANDOM_CHAIN_ID = 97; // BSC Testnet
+
+/**
+ * LINK Token Contract Address (BSC Testnet)
+ * Update this when using a different LINK token address
+ */
+export const LINK_CONTRACT_ADDRESS = "0x84b9B910527Ad5C03A9CA831909E21e236EA7b06" as const; // BSC Testnet - LINK Token
+
+// ============================================
 // Configuration Object
 // ============================================
 export interface ContractConfig {
@@ -52,9 +76,24 @@ export interface ContractConfig {
   erc20Address: `0x${string}`;
 }
 
+export interface RandomConfig {
+  chainId: number;
+  contractAddress: `0x${string}`;
+}
+
 export const contractConfig: ContractConfig = {
   chainId: TARGET_CHAIN_ID,
   lotteryAddress: LOTTERY_CONTRACT_ADDRESS as `0x${string}`,
   erc20Address: ERC20_CONTRACT_ADDRESS as `0x${string}`,
+};
+
+export const mockRandomConfig: RandomConfig = {
+  chainId: MOCK_RANDOM_CHAIN_ID,
+  contractAddress: MOCK_RANDOM_CONTRACT_ADDRESS as `0x${string}`,
+};
+
+export const chainlinkRandomConfig: RandomConfig = {
+  chainId: CHAINLINK_RANDOM_CHAIN_ID,
+  contractAddress: CHAINLINK_RANDOM_CONTRACT_ADDRESS as `0x${string}`,
 };
 
