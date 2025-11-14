@@ -65,7 +65,7 @@ export const CHAINLINK_RANDOM_CHAIN_ID = 97; // BSC Testnet
  * LINK Token Contract Address (BSC Testnet)
  * Update this when using a different LINK token address
  */
-export const LINK_CONTRACT_ADDRESS = "0x84b9B910527Ad5C03A9CA831909E21e236EA7b06" as const; // BSC Testnet - LINK Token
+export const LINK_CONTRACT_ADDRESS = "0x84b9B910527Ad5C03A9Ca831909E21e236EA7b06" as const; // BSC Testnet - LINK Token
 
 // ============================================
 // Configuration Object
