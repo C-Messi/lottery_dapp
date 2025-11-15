@@ -6,16 +6,19 @@ import "./BuyTickets.css";
 
 interface BuyTicketsProps {
   lottery: Lottery;
-  onBuyTickets: (numbers: number[]) => Promise<void>;
+  onBuyTickets: (numbers: number[], isPoint: boolean) => Promise<void>;
   isBuyingTickets?: boolean;
   buyTicketsError?: Error | null;
+  pointBalance?: bigint;
+  priceTicketInPoint?: bigint;
 }
 
-export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buyTicketsError }: BuyTicketsProps) => {
+export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buyTicketsError, pointBalance = BigInt(0), priceTicketInPoint }: BuyTicketsProps) => {
   const [ticketCount, setTicketCount] = useState(1);
   const [ticketNumbers, setTicketNumbers] = useState<number[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isPoint, setIsPoint] = useState(false);
   
   const isOpen = lottery.status === LotteryStatus.Open;
 
@@ -46,9 +49,18 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
       return;
     }
 
+    // Check if using points and have enough points
+    if (isPoint && priceTicketInPoint) {
+      const requiredPoints = BigInt(ticketCount) * priceTicketInPoint;
+      if (pointBalance < requiredPoints) {
+        setError(`Insufficient points. You need ${requiredPoints.toString()} points but only have ${pointBalance.toString()}.`);
+        return;
+      }
+    }
+
     setError(null);
     try {
-      await onBuyTickets(ticketNumbers);
+      await onBuyTickets(ticketNumbers, isPoint);
       // Clear form on success
       setTicketNumbers([]);
       setTicketCount(1);
@@ -58,11 +70,51 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
     }
   };
 
-  const totalCost = BigInt(ticketCount) * lottery.priceTicketInPoq;
+  const totalCost = isPoint && priceTicketInPoint 
+    ? BigInt(ticketCount) * priceTicketInPoint 
+    : BigInt(ticketCount) * lottery.priceTicketInPoq;
 
   return (
     <div className="buy-tickets">
       <h3>Buy Tickets</h3>
+      
+      <div className="payment-method-selector" style={{ marginBottom: "20px" }}>
+        <label style={{ display: "block", marginBottom: "10px", color: "rgba(255, 255, 255, 0.8)" }}>
+          Payment Method:
+        </label>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <button
+            onClick={() => setIsPoint(false)}
+            disabled={!isOpen}
+            style={{
+              padding: "8px 16px",
+              background: !isPoint ? "rgba(59, 130, 246, 0.3)" : "rgba(255, 255, 255, 0.05)",
+              border: `1px solid ${!isPoint ? "#3b82f6" : "rgba(255, 255, 255, 0.1)"}`,
+              borderRadius: "6px",
+              color: "#fff",
+              cursor: isOpen ? "pointer" : "not-allowed",
+              opacity: isOpen ? 1 : 0.5,
+            }}
+          >
+            POQ
+          </button>
+          <button
+            onClick={() => setIsPoint(true)}
+            disabled={!isOpen}
+            style={{
+              padding: "8px 16px",
+              background: isPoint ? "rgba(59, 130, 246, 0.3)" : "rgba(255, 255, 255, 0.05)",
+              border: `1px solid ${isPoint ? "#3b82f6" : "rgba(255, 255, 255, 0.1)"}`,
+              borderRadius: "6px",
+              color: "#fff",
+              cursor: isOpen ? "pointer" : "not-allowed",
+              opacity: isOpen ? 1 : 0.5,
+            }}
+          >
+            Points {pointBalance > 0 && `(${pointBalance.toString()})`}
+          </button>
+        </div>
+      </div>
       
       <div className="ticket-count-selector">
         <label>Number of Tickets</label>
@@ -122,7 +174,11 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
       <div className="purchase-summary">
         <div className="summary-row">
           <span>Ticket Price:</span>
-          <span>{formatPoq(lottery.priceTicketInPoq)}</span>
+          <span>
+            {isPoint && priceTicketInPoint 
+              ? `${priceTicketInPoint.toString()} Points` 
+              : formatPoq(lottery.priceTicketInPoq)}
+          </span>
         </div>
         <div className="summary-row">
           <span>Number of Tickets:</span>
@@ -130,7 +186,11 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
         </div>
         <div className="summary-row total">
           <span>Total Cost:</span>
-          <span>{formatPoq(totalCost)}</span>
+          <span>
+            {isPoint && priceTicketInPoint 
+              ? `${totalCost.toString()} Points` 
+              : formatPoq(totalCost)}
+          </span>
         </div>
       </div>
 

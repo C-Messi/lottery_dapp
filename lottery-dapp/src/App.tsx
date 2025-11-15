@@ -3,7 +3,8 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { LotteryCard } from "./components/LotteryCard";
 import { BuyTickets } from "./components/BuyTickets";
 import { MyTickets } from "./components/MyTickets";
-import { Statistics } from "./components/Statistics";
+import { PointsSystem } from "./components/PointsSystem";
+import { usePoints } from "./hooks/usePoints";
 import { useLottery } from "./hooks/useLottery";
 import { useCurrentLotteryId, useCurrentTicketId } from "./hooks/useLotteryContract";
 import { useERC20Balance } from "./hooks/useERC20";
@@ -12,10 +13,11 @@ import { formatPoq } from "./utils/format";
 import "./App.css";
 
 function App() {
-  const { currentLottery, myTickets, buyTickets, claimTickets, currentLotteryId, currentTicketId, isLoading, isBuyingTickets, buyTicketsError, isClaimingTickets, claimTicketsError, refetch } = useLottery();
+  const { currentLottery, myTickets, buyTickets, claimTickets, currentLotteryId, currentTicketId, isLoading, isBuyingTickets, isBuyConfirmed, buyTicketsError, isClaimingTickets, claimTicketsError, refetch } = useLottery();
   const { currentLotteryId: testLotteryId, refetch: refetchTest } = useCurrentLotteryId();
   const { currentTicketId: testCurrentTicketId, refetch: refetchCurrentTicketId } = useCurrentTicketId();
   const { balance, symbol, decimals, refetch: refetchERC20 } = useERC20Balance();
+  const { pointBalance, priceTicketInPoint, refetch: refetchPoints } = usePoints();
   const [testResult, setTestResult] = useState<string>("");
   // Shared lottery ID state for synchronization between LotteryCard and MyTickets
   const [selectedLotteryId, setSelectedLotteryId] = useState<number | undefined>(currentLotteryId);
@@ -26,6 +28,13 @@ function App() {
       setSelectedLotteryId(currentLotteryId);
     }
   }, [currentLotteryId]);
+
+  // Refetch points when buy is confirmed
+  useEffect(() => {
+    if (isBuyConfirmed) {
+      refetchPoints();
+    }
+  }, [isBuyConfirmed, refetchPoints]);
 
   const handleTestLotteryId = async () => {
     setTestResult("正在获取...");
@@ -192,6 +201,8 @@ function App() {
                   onBuyTickets={buyTickets}
                   isBuyingTickets={isBuyingTickets}
                   buyTicketsError={buyTicketsError}
+                  pointBalance={pointBalance}
+                  priceTicketInPoint={priceTicketInPoint}
                 />
               </div>
 
@@ -204,11 +215,7 @@ function App() {
                   isClaiming={isClaimingTickets}
                   claimError={claimTicketsError}
                 />
-                <Statistics 
-                  participants={1234} 
-                  points={5678} 
-                  referrals={90} 
-                />
+                <PointsSystem />
               </div>
             </div>
           )}

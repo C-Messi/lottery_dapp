@@ -11,6 +11,11 @@ export const AdminPanel = () => {
     setOperatorAndTreasuryAndInjectorAddresses,
     setMinAndMaxTicketPrice,
     setMaxNumberTicketsPerBuy,
+    setPointsParam,
+    priceTicketInPoint,
+    rewardInviterPoint,
+    rewardInviterNumTicket,
+    refetchPointsParams,
     isPending,
     isConfirming,
     isConfirmed,
@@ -29,6 +34,9 @@ export const AdminPanel = () => {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [maxTickets, setMaxTickets] = useState("");
+  const [priceTicketInPointValue, setPriceTicketInPointValue] = useState("");
+  const [rewardInviterPointValue, setRewardInviterPointValue] = useState("");
+  const [rewardInviterNumTicketValue, setRewardInviterNumTicketValue] = useState("");
 
   const handleInjectFunds = async () => {
     if (!injectLotteryId || !injectAmount) return;
@@ -63,6 +71,18 @@ export const AdminPanel = () => {
     if (!maxTickets) return;
     await setMaxNumberTicketsPerBuy(Number(maxTickets));
     setMaxTickets("");
+  };
+
+  const handleSetPointsParam = async () => {
+    if (!priceTicketInPointValue || !rewardInviterPointValue || !rewardInviterNumTicketValue) return;
+    const priceTicket = BigInt(priceTicketInPointValue);
+    const rewardPoint = BigInt(rewardInviterPointValue);
+    const rewardNumTicket = BigInt(rewardInviterNumTicketValue);
+    await setPointsParam(priceTicket, rewardPoint, rewardNumTicket);
+    setPriceTicketInPointValue("");
+    setRewardInviterPointValue("");
+    setRewardInviterNumTicketValue("");
+    setTimeout(() => refetchPointsParams(), 2000);
   };
 
   const handleApprove = async () => {
@@ -205,6 +225,70 @@ export const AdminPanel = () => {
           disabled={isPending || isConfirming || !maxTickets}
         >
           {isPending || isConfirming ? "Processing..." : "Set Max Tickets"}
+        </button>
+      </div>
+
+      <div className="admin-section">
+        <h3>Set Points Parameters</h3>
+        <div className="form-group">
+          <label>Price Ticket In Point:</label>
+          <input
+            type="number"
+            value={priceTicketInPointValue}
+            onChange={(e) => setPriceTicketInPointValue(e.target.value)}
+            placeholder="Enter price ticket in point"
+          />
+        </div>
+        <div className="form-group">
+          <label>Reward Inviter Point:</label>
+          <input
+            type="number"
+            value={rewardInviterPointValue}
+            onChange={(e) => setRewardInviterPointValue(e.target.value)}
+            placeholder="Enter reward inviter point"
+          />
+        </div>
+        <div className="form-group">
+          <label>Reward Inviter Num Ticket:</label>
+          <input
+            type="number"
+            value={rewardInviterNumTicketValue}
+            onChange={(e) => setRewardInviterNumTicketValue(e.target.value)}
+            placeholder="Enter reward inviter num ticket"
+          />
+        </div>
+        <button
+          onClick={handleSetPointsParam}
+          disabled={isPending || isConfirming || !priceTicketInPointValue || !rewardInviterPointValue || !rewardInviterNumTicketValue}
+        >
+          {isPending || isConfirming ? "Processing..." : "Set Points Parameters"}
+        </button>
+      </div>
+
+      <div className="admin-section">
+        <h3>Points Parameters (Read Values)</h3>
+        <div className="values-grid">
+          <div className="value-item">
+            <div className="value-label">priceTicketInPoint</div>
+            <div className="value-content">
+              {priceTicketInPoint !== undefined ? priceTicketInPoint.toString() : "Loading..."}
+            </div>
+          </div>
+          <div className="value-item">
+            <div className="value-label">rewardInviterPoint</div>
+            <div className="value-content">
+              {rewardInviterPoint !== undefined ? rewardInviterPoint.toString() : "Loading..."}
+            </div>
+          </div>
+          <div className="value-item">
+            <div className="value-label">rewardInviterNumTicket</div>
+            <div className="value-content">
+              {rewardInviterNumTicket !== undefined ? rewardInviterNumTicket.toString() : "Loading..."}
+            </div>
+          </div>
+        </div>
+        <button className="refresh-button" onClick={refetchPointsParams}>
+          Refresh Points Parameters
         </button>
       </div>
 

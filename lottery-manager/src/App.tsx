@@ -2,12 +2,12 @@ import { useState } from "react";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { AdminPanel } from "./components/AdminPanel";
 import { OperatorPanel } from "./components/OperatorPanel";
-import { MockRandomPanel } from "./components/MockRandomPanel";
+import { DrandRecoderPanel } from "./components/DrandRecoderPanel";
 import { ChainlinkRandomPanel } from "./components/ChainlinkRandomPanel";
 import "./App.css";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<"admin" | "operator" | "mockRandom" | "chainlinkRandom">("operator");
+  const [activeTab, setActiveTab] = useState<"admin" | "operator" | "drandRecoder" | "chainlinkRandom">("operator");
 
   return (
     <div className="app">
@@ -31,10 +31,10 @@ function App() {
             Admin Functions
           </button>
           <button
-            className={`tab ${activeTab === "mockRandom" ? "active" : ""}`}
-            onClick={() => setActiveTab("mockRandom")}
+            className={`tab ${activeTab === "drandRecoder" ? "active" : ""}`}
+            onClick={() => setActiveTab("drandRecoder")}
           >
-            Mock Random Functions
+            Drand Recoder Functions
           </button>
           <button
             className={`tab ${activeTab === "chainlinkRandom" ? "active" : ""}`}
@@ -47,7 +47,7 @@ function App() {
         <div className="panel-container">
           {activeTab === "operator" && <OperatorPanel />}
           {activeTab === "admin" && <AdminPanel />}
-          {activeTab === "mockRandom" && <MockRandomPanel />}
+          {activeTab === "drandRecoder" && <DrandRecoderPanel />}
           {activeTab === "chainlinkRandom" && <ChainlinkRandomPanel />}
         </div>
       </div>

@@ -96,55 +96,58 @@ export const useLottery = () => {
     }
   }, [isClaimConfirmed, refetchTickets, refetchLottery]);
 
-  const buyTickets = async (numbers: number[]) => {
+  const buyTickets = async (numbers: number[], isPoint: boolean = false) => {
     if (!currentLotteryId || numbers.length === 0) {
       throw new Error("Invalid lottery ID or ticket numbers");
     }
 
-    // Calculate total cost
-    const totalCost = BigInt(numbers.length) * currentLottery.priceTicketInPoq;
+    // If using points, no need to check allowance
+    if (!isPoint) {
+      // Calculate total cost
+      const totalCost = BigInt(numbers.length) * currentLottery.priceTicketInPoq;
 
-    // Check if allowance is sufficient
-    if (allowance < totalCost) {
-      // Approve the exact amount needed for this purchase
-      const approveAmount = totalCost;
-      approveERC20(LOTTERY_CONTRACT_ADDRESS, approveAmount);
-      
-      // Wait for approval transaction to be confirmed
-      // Poll for allowance to be updated
-      const maxWaitTime = 60000; // 60 seconds
-      const pollInterval = 1000; // 1 second
-      let elapsed = 0;
-      let approvalSuccess = false;
-      
-      while (elapsed < maxWaitTime) {
-        await new Promise((resolve) => setTimeout(resolve, pollInterval));
-        elapsed += pollInterval;
+      // Check if allowance is sufficient
+      if (allowance < totalCost) {
+        // Approve the exact amount needed for this purchase
+        const approveAmount = totalCost;
+        approveERC20(LOTTERY_CONTRACT_ADDRESS, approveAmount);
         
-        // Refetch allowance to check if approval went through
-        const result = await refetchAllowance();
-        const updatedAllowance = result.data || BigInt(0);
+        // Wait for approval transaction to be confirmed
+        // Poll for allowance to be updated
+        const maxWaitTime = 60000; // 60 seconds
+        const pollInterval = 1000; // 1 second
+        let elapsed = 0;
+        let approvalSuccess = false;
         
-        if (updatedAllowance >= totalCost) {
-          approvalSuccess = true;
-          break; // Approval successful
+        while (elapsed < maxWaitTime) {
+          await new Promise((resolve) => setTimeout(resolve, pollInterval));
+          elapsed += pollInterval;
+          
+          // Refetch allowance to check if approval went through
+          const result = await refetchAllowance();
+          const updatedAllowance = result.data || BigInt(0);
+          
+          if (updatedAllowance >= totalCost) {
+            approvalSuccess = true;
+            break; // Approval successful
+          }
         }
-      }
-      
-      if (!approvalSuccess) {
-        throw new Error("Approval transaction timeout or failed");
+        
+        if (!approvalSuccess) {
+          throw new Error("Approval transaction timeout or failed");
+        }
       }
     }
 
     // Convert numbers to uint32 array
     const ticketNumbers = numbers.map((n) => Number(n));
 
-    // Call buyTickets on the contract
+    // Call buyTickets on the contract with isPoint parameter
     writeBuyTickets({
       address: LOTTERY_CONTRACT_ADDRESS,
       abi: LOTTERY_ABI,
       functionName: "buyTickets",
-      args: [BigInt(currentLotteryId), ticketNumbers],
+      args: [BigInt(currentLotteryId), ticketNumbers, isPoint],
       chainId: contractConfig.chainId,
     });
   };
@@ -180,6 +183,7 @@ export const useLottery = () => {
     currentLotteryId,
     currentTicketId,
     isBuyingTickets: isBuyingTickets || isConfirmingBuy || isApproving || isConfirmingApprove,
+    isBuyConfirmed,
     buyTicketsError,
     isClaimingTickets: isClaimingTickets || isConfirmingClaim,
     claimTicketsError,

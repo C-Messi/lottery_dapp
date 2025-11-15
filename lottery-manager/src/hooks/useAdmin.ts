@@ -1,4 +1,4 @@
-import { useWriteContract, useWaitForTransactionReceipt, useAccount } from "wagmi";
+import { useWriteContract, useWaitForTransactionReceipt, useAccount, useReadContract } from "wagmi";
 import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from "../contracts/lotteryContract";
 import { contractConfig } from "../config/contracts";
 
@@ -57,11 +57,60 @@ export const useAdmin = () => {
     });
   };
 
+  // Set Points Parameters
+  const setPointsParam = async (
+    priceTicketInPoint: bigint,
+    rewardInviterPoint: bigint,
+    rewardInviterNumTicket: bigint
+  ) => {
+    return writeContract({
+      address: LOTTERY_CONTRACT_ADDRESS,
+      abi: LOTTERY_ABI,
+      functionName: "setPointsParam",
+      args: [priceTicketInPoint, rewardInviterPoint, rewardInviterNumTicket],
+      chainId: contractConfig.chainId,
+    });
+  };
+
+  // Read Points Parameters
+  const { data: priceTicketInPoint, refetch: refetchPriceTicketInPoint } = useReadContract({
+    address: LOTTERY_CONTRACT_ADDRESS,
+    abi: LOTTERY_ABI,
+    functionName: "priceTicketInPoint",
+    chainId: contractConfig.chainId,
+  });
+
+  const { data: rewardInviterPoint, refetch: refetchRewardInviterPoint } = useReadContract({
+    address: LOTTERY_CONTRACT_ADDRESS,
+    abi: LOTTERY_ABI,
+    functionName: "rewardInviterPoint",
+    chainId: contractConfig.chainId,
+  });
+
+  const { data: rewardInviterNumTicket, refetch: refetchRewardInviterNumTicket } = useReadContract({
+    address: LOTTERY_CONTRACT_ADDRESS,
+    abi: LOTTERY_ABI,
+    functionName: "rewardInviterNumTicket",
+    chainId: contractConfig.chainId,
+  });
+
+  const refetchPointsParams = () => {
+    refetchPriceTicketInPoint();
+    refetchRewardInviterPoint();
+    refetchRewardInviterNumTicket();
+  };
+
   return {
     injectFunds,
     setOperatorAndTreasuryAndInjectorAddresses,
     setMinAndMaxTicketPrice,
     setMaxNumberTicketsPerBuy,
+    setPointsParam,
+    // Points parameters
+    priceTicketInPoint: priceTicketInPoint != null ? priceTicketInPoint : undefined,
+    rewardInviterPoint: rewardInviterPoint != null ? rewardInviterPoint : undefined,
+    rewardInviterNumTicket: rewardInviterNumTicket != null ? rewardInviterNumTicket : undefined,
+    refetchPointsParams,
     hash,
     isPending,
     isConfirming,

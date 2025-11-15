@@ -86,6 +86,38 @@ export const LOTTERY_ABI = [
     stateMutability: "nonpayable",
     type: "function",
   },
+  {
+    inputs: [
+      { internalType: "uint256", name: "_priceTicketInPoint", type: "uint256" },
+      { internalType: "uint256", name: "_rewardInviterPoint", type: "uint256" },
+      { internalType: "uint256", name: "_rewardInviterNumTicket", type: "uint256" },
+    ],
+    name: "setPointsParam",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "priceTicketInPoint",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "rewardInviterPoint",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "rewardInviterNumTicket",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
   // Operator Functions
   {
     inputs: [
