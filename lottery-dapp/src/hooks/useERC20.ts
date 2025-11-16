@@ -42,7 +42,7 @@ export const useERC20Balance = () => {
 };
 
 // Hook to check allowance
-export const useERC20Allowance = (spender: string | undefined) => {
+export const useERC20Allowance = (spender: `0x${string}` | undefined) => {
   const { address } = useAccount();
 
   const { data: allowance, isLoading, error, refetch } = useReadContract({
@@ -71,7 +71,7 @@ export const useERC20Approve = () => {
     hash,
   });
 
-  const approve = async (spender: string, amount: bigint) => {
+  const approve = async (spender: `0x${string}`, amount: bigint) => {
     return writeContract({
       address: ERC20_CONTRACT_ADDRESS,
       abi: ERC20_ABI,

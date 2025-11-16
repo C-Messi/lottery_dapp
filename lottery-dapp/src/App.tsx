@@ -9,15 +9,14 @@ import { useLottery } from "./hooks/useLottery";
 import { useCurrentLotteryId, useCurrentTicketId } from "./hooks/useLotteryContract";
 import { useERC20Balance } from "./hooks/useERC20";
 import { LOTTERY_CONTRACT_ADDRESS } from "./contracts/lotteryContract";
-import { formatPoq } from "./utils/format";
 import "./App.css";
 
 function App() {
-  const { currentLottery, myTickets, buyTickets, claimTickets, currentLotteryId, currentTicketId, isLoading, isBuyingTickets, isBuyConfirmed, buyTicketsError, isClaimingTickets, claimTicketsError, refetch } = useLottery();
+  const { currentLottery, myTickets, buyTickets, claimTickets, currentLotteryId, currentTicketId, isLoading, isBuyingTickets, isBuyConfirmed, buyTicketsError, isClaimingTickets, claimTicketsError } = useLottery();
   const { currentLotteryId: testLotteryId, refetch: refetchTest } = useCurrentLotteryId();
   const { currentTicketId: testCurrentTicketId, refetch: refetchCurrentTicketId } = useCurrentTicketId();
   const { balance, symbol, decimals, refetch: refetchERC20 } = useERC20Balance();
-  const { pointBalance, priceTicketInPoint, refetch: refetchPoints } = usePoints();
+  const { pointBalance, priceTicketInPoint, refetchAll: refetchPoints } = usePoints();
   const [testResult, setTestResult] = useState<string>("");
   // Shared lottery ID state for synchronization between LotteryCard and MyTickets
   const [selectedLotteryId, setSelectedLotteryId] = useState<number | undefined>(currentLotteryId);
