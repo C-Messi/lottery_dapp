@@ -53,6 +53,18 @@ export const usePoints = () => {
     chainId: contractConfig.chainId,
   });
 
+  // Read inviteTicketBalance
+  const { data: inviteTicketBalance, refetch: refetchInviteTicketBalance } = useReadContract({
+    address: LOTTERY_CONTRACT_ADDRESS,
+    abi: LOTTERY_ABI,
+    functionName: "inviteTicketBalance",
+    args: address ? [address] : undefined,
+    chainId: contractConfig.chainId,
+    query: {
+      enabled: !!address,
+    },
+  });
+
   // Write contract for setInviter
   const { writeContract, data: hash, isPending, error } = useWriteContract();
   const { isLoading: isConfirming, isSuccess: isConfirmed } = useWaitForTransactionReceipt({
@@ -75,7 +87,16 @@ export const usePoints = () => {
     refetchPriceTicketInPoint();
     refetchRewardInviterPoint();
     refetchRewardInviterNumTicket();
+    refetchInviteTicketBalance();
   };
+
+  // Calculate remaining tickets needed for reward
+  const remainingTicketsForReward = 
+    rewardInviterNumTicket !== undefined && inviteTicketBalance !== undefined
+      ? (rewardInviterNumTicket > inviteTicketBalance 
+          ? rewardInviterNumTicket - inviteTicketBalance 
+          : BigInt(0))
+      : undefined;
 
   return {
     pointBalance: pointBalance != null ? pointBalance : BigInt(0),
@@ -83,6 +104,8 @@ export const usePoints = () => {
     priceTicketInPoint: priceTicketInPoint != null ? priceTicketInPoint : undefined,
     rewardInviterPoint: rewardInviterPoint != null ? rewardInviterPoint : undefined,
     rewardInviterNumTicket: rewardInviterNumTicket != null ? rewardInviterNumTicket : undefined,
+    inviteTicketBalance: inviteTicketBalance != null ? inviteTicketBalance : BigInt(0),
+    remainingTicketsForReward,
     setInviter,
     hash,
     isPending,

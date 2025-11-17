@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Lottery } from "../types/lottery";
 import { LotteryStatus } from "../types/lottery";
-import { formatPoq, formatTicketNumber } from "../utils/format";
+import { formatPoq, formatTicketNumber, getTimeRemaining } from "../utils/format";
 import "./BuyTickets.css";
 
 interface BuyTicketsProps {
@@ -20,7 +20,21 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
   const [error, setError] = useState<string | null>(null);
   const [isPoint, setIsPoint] = useState(false);
   
-  const isOpen = lottery.status === LotteryStatus.Open;
+  // Update countdown timer - trigger re-render every second
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      // Force re-render to update countdown display
+      setTick((prev) => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Check if lottery is open and has time remaining
+  const timeRemaining = getTimeRemaining(lottery.endTime);
+  const hasTimeRemaining = timeRemaining.days > 0 || timeRemaining.hours > 0 || timeRemaining.minutes > 0 || timeRemaining.seconds > 0;
+  const isOpen = lottery.status === LotteryStatus.Open && hasTimeRemaining;
 
   const generateRandomNumber = (): number => {
     // Generate a 6-digit random number (000000-999999)
@@ -207,7 +221,9 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
 
       {!isOpen && (
         <div className="error-message" style={{ color: "#f59e0b", marginTop: "10px", textAlign: "center" }}>
-          Tickets can only be purchased when the lottery is Open
+          {lottery.status === LotteryStatus.Open && !hasTimeRemaining
+            ? "The lottery time has ended. Tickets can no longer be purchased."
+            : "Tickets can only be purchased when the lottery is Open"}
         </div>
       )}
       <button

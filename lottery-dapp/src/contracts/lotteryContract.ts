@@ -140,6 +140,13 @@ export const LOTTERY_ABI = [
     type: "function",
   },
   {
+    inputs: [{ internalType: "address", name: "", type: "address" }],
+    name: "inviteTicketBalance",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
     inputs: [
       { internalType: "uint256", name: "_lotteryId", type: "uint256" },
       { internalType: "uint256[]", name: "_ticketIds", type: "uint256[]" },

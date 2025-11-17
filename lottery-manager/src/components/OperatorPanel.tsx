@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useOperator } from "../hooks/useOperator";
-import { useCurrentLotteryId, useLotteryInfo } from "../hooks/useLotteryContract";
+import { useCurrentLotteryId, useLotteryInfo, usePendingInjectionNextLottery, useCurrentTicketId } from "../hooks/useLotteryContract";
 import { useERC20Balance } from "../hooks/useERC20";
 import { LotteryStatus } from "../types/lottery";
 import { formatPoq, formatDate, getStatusText } from "../utils/format";
@@ -20,12 +20,14 @@ export const OperatorPanel = () => {
   const { currentLotteryId, refetch: refetchLotteryId } = useCurrentLotteryId();
   const { lottery: currentLottery, refetch: refetchLottery } = useLotteryInfo(currentLotteryId);
   const { decimals } = useERC20Balance();
+  const { pendingInjectionNextLottery, isLoading: isLoadingPendingInjection } = usePendingInjectionNextLottery();
+  const { currentTicketId, isLoading: isLoadingCurrentTicketId } = useCurrentTicketId();
 
   const [endTime, setEndTime] = useState("");
   const [priceTicket, setPriceTicket] = useState("");
-  const [discountDivisor, setDiscountDivisor] = useState("300");
+  const [discountDivisor, setDiscountDivisor] = useState("500");
   const [rewardsBreakdown, setRewardsBreakdown] = useState(["2.5", "3.75", "6.25", "12.5", "25", "50"]);
-  const [treasuryFee, setTreasuryFee] = useState("20");
+  const [treasuryFee, setTreasuryFee] = useState("10");
   const [lotteryId, setLotteryId] = useState("");
   const [autoInjection, setAutoInjection] = useState(false);
 
@@ -76,8 +78,8 @@ export const OperatorPanel = () => {
     await startLottery(endTimestamp, price, discount, breakdown, fee);
     setEndTime("");
     setPriceTicket("");
-    setDiscountDivisor("300");
-    setTreasuryFee("20");
+    setDiscountDivisor("500");
+    setTreasuryFee("10");
     setRewardsBreakdown(["2.5", "3.75", "6.25", "12.5", "25", "50"]);
     setTimeout(() => {
       refetchLotteryId();
@@ -152,6 +154,30 @@ export const OperatorPanel = () => {
           <div className="constant-item">
             <div className="constant-label">minPriceTicketInCake</div>
             <div className="constant-value">{formatPoq(INDEX_VALUES.minPriceTicketInCake)} POQ (0.005 ether)</div>
+          </div>
+          <div className="constant-item">
+            <div className="constant-label">pendingInjectionNextLottery</div>
+            <div className="constant-value">
+              {isLoadingPendingInjection ? (
+                "Loading..."
+              ) : pendingInjectionNextLottery !== undefined ? (
+                formatPoq(pendingInjectionNextLottery) + " POQ"
+              ) : (
+                "N/A"
+              )}
+            </div>
+          </div>
+          <div className="constant-item">
+            <div className="constant-label">currentTicketId</div>
+            <div className="constant-value">
+              {isLoadingCurrentTicketId ? (
+                "Loading..."
+              ) : currentTicketId !== undefined ? (
+                currentTicketId.toString()
+              ) : (
+                "N/A"
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -12,6 +12,8 @@ export const PointsSystem = () => {
     priceTicketInPoint,
     rewardInviterPoint,
     rewardInviterNumTicket,
+    inviteTicketBalance,
+    remainingTicketsForReward,
     setInviter,
     isPending,
     isConfirming,
@@ -81,6 +83,18 @@ export const PointsSystem = () => {
             <span className="param-label">Tickets for Reward:</span>
             <span className="param-value">
               {rewardInviterNumTicket !== undefined ? rewardInviterNumTicket.toString() : "Loading..."}
+            </span>
+          </div>
+          <div className="param-item">
+            <span className="param-label">Your Invite Tickets:</span>
+            <span className="param-value">
+              {inviteTicketBalance !== undefined ? inviteTicketBalance.toString() : "Loading..."}
+            </span>
+          </div>
+          <div className="param-item">
+            <span className="param-label">Remaining for Reward:</span>
+            <span className="param-value">
+              {remainingTicketsForReward !== undefined ? remainingTicketsForReward.toString() : "Loading..."}
             </span>
           </div>
         </div>

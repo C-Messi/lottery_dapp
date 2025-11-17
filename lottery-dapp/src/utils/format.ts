@@ -93,16 +93,16 @@ export const calculateBracket = (ticketNumber: number, winningNumber: number): n
   const ticketReversed = ticketLastSix.split("").reverse().join("");
   const winningReversed = winningLastSix.split("").reverse().join("");
   
-  // Count matching digits from the end in reversed format
+  // Count matching digits from the front (position 0) in reversed format
   // This corresponds to front-to-back matching in the user-displayed format
   // Example: 
   //   User sees: 1234567 vs 1234999
   //   Last 6:    234567 vs 234999
   //   Reversed:  765432 vs 999432
-  //   Match from end: positions 5,4,3 match (digits 2,3,4) -> 3 matches
-  //   In user view: positions 1,2,3 match (digits 1,2,3) -> front-to-back match = 3
+  //   Match from front: positions 0,1,2 match (digits 7,6,5) -> 3 matches
+  //   In user view: positions 1,2,3 match (digits 2,3,4) -> front-to-back match = 3
   let matchCount = 0;
-  for (let i = 5; i >= 0; i--) {
+  for (let i = 0; i < 6; i++) {
     if (ticketReversed[i] === winningReversed[i]) {
       matchCount++;
     } else {

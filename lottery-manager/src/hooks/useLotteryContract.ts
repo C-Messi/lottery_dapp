@@ -99,3 +99,20 @@ export const useCurrentTicketId = () => {
   };
 };
 
+// Hook to get pending injection for next lottery
+export const usePendingInjectionNextLottery = () => {
+  const { data, isLoading, error, refetch } = useReadContract({
+    address: LOTTERY_CONTRACT_ADDRESS,
+    abi: LOTTERY_ABI,
+    functionName: "pendingInjectionNextLottery",
+    chainId: contractConfig.chainId,
+  });
+
+  return {
+    pendingInjectionNextLottery: data != null ? (typeof data === "bigint" ? data : BigInt(data.toString())) : undefined,
+    isLoading,
+    error,
+    refetch,
+  };
+};
+
