@@ -1,0 +1,245 @@
+.buy-tickets {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.buy-tickets h3 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+.ticket-count-selector {
+  margin-bottom: 24px;
+}
+
+.ticket-count-selector label {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.count-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.count-controls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid #3a3a3a;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.count-controls button:hover:not(:disabled) {
+  background: #3a3a3a;
+  border-color: #4a4a4a;
+}
+
+.count-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.count-controls input {
+  width: 80px;
+  height: 40px;
+  text-align: center;
+  border-radius: 8px;
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid #3a3a3a;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ticket-numbers-section {
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-header span {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.generate-btn {
+  padding: 8px 16px;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.generate-btn:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.generate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ticket-numbers-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #0a0a0a;
+  border-radius: 8px;
+}
+
+.ticket-number-item {
+  padding: 8px;
+  background: #2a2a2a;
+  border-radius: 6px;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.empty-state {
+  padding: 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  background: #0a0a0a;
+  border-radius: 8px;
+}
+
+.purchase-summary {
+  padding: 16px;
+  background: #0a0a0a;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.summary-row:last-child {
+  margin-bottom: 0;
+}
+
+.summary-row.total {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #2a2a2a;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.buy-button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.buy-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.buy-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .buy-tickets {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+  
+  .buy-tickets h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  
+  .ticket-count-selector {
+    margin-bottom: 20px;
+  }
+  
+  .count-controls button {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+  
+  .count-controls input {
+    width: 100px;
+    height: 44px;
+    font-size: 18px;
+  }
+  
+  .ticket-numbers-list {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 6px;
+    max-height: 180px;
+    padding: 10px;
+  }
+  
+  .ticket-number-item {
+    padding: 6px;
+    font-size: 12px;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .generate-btn {
+    width: 100%;
+    padding: 10px;
+  }
+  
+  .buy-button {
+    padding: 14px;
+    font-size: 16px;
+  }
+  
+  .buy-button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+

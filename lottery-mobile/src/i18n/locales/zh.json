@@ -1,0 +1,98 @@
+{
+  "app": {
+    "title": "🎰 POQ 彩票",
+    "loading": "加载中..."
+  },
+  "nav": {
+    "roundPool": "奖池",
+    "buy": "购买",
+    "myTickets": "我的彩票",
+    "points": "积分"
+  },
+  "lotteryCard": {
+    "round": "第 {{id}} 轮",
+    "past": "历史",
+    "current": "当前",
+    "selectPastLottery": "选择历史彩票：",
+    "select": "选择...",
+    "prizePool": "奖池",
+    "timeRemaining": "剩余时间",
+    "winningNumber": "中奖号码",
+    "ticketPrice": "彩票价格",
+    "totalTickets": "总彩票数",
+    "days": "天",
+    "hours": "小时",
+    "minutes": "分钟",
+    "seconds": "秒"
+  },
+  "buyTickets": {
+    "title": "购买彩票",
+    "paymentMethod": "支付方式：",
+    "points": "积分",
+    "numberOfTickets": "彩票数量",
+    "yourTicketNumbers": "您的彩票号码",
+    "generateRandom": "随机生成",
+    "generating": "生成中...",
+    "clickToGenerate": "点击\"随机生成\"创建您的彩票号码",
+    "ticketPrice": "彩票价格",
+    "totalCost": "总费用",
+    "buy": "购买",
+    "buyMultiple": "购买 {{count}} 张彩票",
+    "processing": "处理中...",
+    "lotteryEnded": "彩票时间已结束。无法再购买彩票。",
+    "onlyWhenOpen": "只有在彩票开放时才能购买",
+    "insufficientPoints": "积分不足。您需要 {{required}} 积分，但只有 {{balance}} 积分。"
+  },
+  "myTickets": {
+    "title": "我的彩票",
+    "titleWithCount": "我的彩票 ({{count}})",
+    "noTickets": "您还没有任何彩票。",
+    "buyToParticipate": "购买彩票参与抽奖！",
+    "claimAll": "全部领取",
+    "claiming": "领取中...",
+    "claimAllWithCount": "全部领取 ({{count}})",
+    "calculateRewards": "计算总奖励",
+    "calculating": "计算中...",
+    "totalRewards": "总奖励：",
+    "loadingTickets": "加载彩票中...",
+    "noTicketsFound": "未找到此彩票的彩票。",
+    "claimFailed": "领取失败：{{message}}",
+    "status": {
+      "active": "活跃",
+      "claimed": "已领取",
+      "unlucky": "未中奖"
+    }
+  },
+  "pointsSystem": {
+    "title": "积分系统",
+    "yourPointsBalance": "您的积分余额",
+    "pointsPerTicket": "每张彩票所需积分：",
+    "rewardPerReferral": "每次推荐奖励：",
+    "ticketsForReward": "触发奖励的票数：",
+    "yourInviteTickets": "您的邀请票数：",
+    "remainingForReward": "距离奖励还需：",
+    "loading": "加载中...",
+    "inviter": "邀请者",
+    "yourInviter": "您的邀请者：",
+    "inviterAlreadySet": "✓ 邀请者已设置",
+    "setInviterAddress": "设置邀请者地址：",
+    "enterInviterAddress": "输入邀请您的用户地址",
+    "setInviter": "设置邀请者",
+    "processing": "处理中...",
+    "inviterSetSuccess": "邀请者设置成功！",
+    "refresh": "刷新",
+    "errors": {
+      "enterAddress": "请输入邀请者地址",
+      "invalidFormat": "地址格式无效。必须以 0x 开头且长度为 42 个字符。",
+      "cannotSetSelf": "您不能将自己设置为邀请者",
+      "failedToSet": "设置邀请者失败"
+    }
+  },
+  "status": {
+    "pending": "待定",
+    "open": "开放",
+    "close": "关闭",
+    "claimable": "可领取"
+  }
+}
+
