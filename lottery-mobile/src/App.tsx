@@ -9,7 +9,6 @@ import { BottomNav, type TabType } from "./components/BottomNav";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { usePoints } from "./hooks/usePoints";
 import { useLottery } from "./hooks/useLottery";
-import { useCurrentLotteryId } from "./hooks/useLotteryContract";
 import "./App.css";
 
 function App() {

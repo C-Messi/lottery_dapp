@@ -33,14 +33,14 @@ export const TARGET_CHAIN_ID = 84532; // Base Sepolia
  * Lottery Contract Address
  * Update this when deploying to a different chain or using a different lottery contract
  */
-export const LOTTERY_CONTRACT_ADDRESS = "0x0038A58F62d78d32b861eb7bADEF2fD495C62256" as const; // Base Sepolia
+export const LOTTERY_CONTRACT_ADDRESS = "0x1CBD07b1991ae87c3E86D938a1e3067Dc00562A6" as const; // Base Sepolia
 // export const LOTTERY_CONTRACT_ADDRESS = "0xdedfbb63fed90fd557d85f86335d2bc3c33c4ae8" as const; // BSC Testnet
 
 /**
  * ERC20 Token Contract Address (POQ Token)
  * Update this when using a different token contract
  */
-export const ERC20_CONTRACT_ADDRESS = "0xe288342f6064595ACA5bD7aF6feEA7766D079454" as const; // Base Sepolia
+export const ERC20_CONTRACT_ADDRESS = "0x7177fF721deaB1A231486d1251C771c6Bb1E1D3B" as const; // Base Sepolia
 // export const ERC20_CONTRACT_ADDRESS = "0x5d2803cf9e86d28a9a98f4864858145e4d6c188b" as const; // BSC Testnet
 
 // ============================================
@@ -51,7 +51,7 @@ export const ERC20_CONTRACT_ADDRESS = "0xe288342f6064595ACA5bD7aF6feEA7766D07945
  * Drand Recoder Contract Address (Base Sepolia)
  * Update this when deploying to a different address
  */
-export const DRAND_RECODER_CONTRACT_ADDRESS = "0xf9C4db2B89Aa21060Acdfb35DE8211f5657C09bF" as const; // Base Sepolia - Update with actual address
+export const DRAND_RECODER_CONTRACT_ADDRESS = "0x7b86398D9EB530Bec7D0e1939C334f6E3c9149fC" as const; // Base Sepolia - Update with actual address
 export const DRAND_RECODER_CHAIN_ID = 84532; // Base Sepolia
 
 /**

@@ -108,7 +108,7 @@ export const OperatorPanel = () => {
   // Constants from OperatorInterface.md
   const CONSTANTS = {
     MIN_DISCOUNT_DIVISOR: 300,
-    MIN_LENGTH_LOTTERY: 4 * 60 * 60 - 5 * 60, // 4 hours - 5 minutes = 14100 seconds
+    MIN_LENGTH_LOTTERY: 1 * 60 * 60 - 5 * 60, // 1 hour - 5 minutes = 3300 seconds
     MAX_LENGTH_LOTTERY: 4 * 24 * 60 * 60 + 5 * 60, // 4 days + 5 minutes = 345900 seconds
     MAX_TREASURY_FEE: 3000, // 30%
   };
@@ -133,7 +133,7 @@ export const OperatorPanel = () => {
           </div>
           <div className="constant-item">
             <div className="constant-label">MIN_LENGTH_LOTTERY</div>
-            <div className="constant-value">{CONSTANTS.MIN_LENGTH_LOTTERY} seconds ({CONSTANTS.MIN_LENGTH_LOTTERY / 3600} hours)</div>
+            <div className="constant-value">{CONSTANTS.MIN_LENGTH_LOTTERY} seconds (1 hour - 5 min)</div>
           </div>
           <div className="constant-item">
             <div className="constant-label">MAX_LENGTH_LOTTERY</div>

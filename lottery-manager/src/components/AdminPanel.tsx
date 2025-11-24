@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAdmin } from "../hooks/useAdmin";
 import { useERC20Balance, useERC20Allowance, useERC20Approve } from "../hooks/useERC20";
 import { LOTTERY_CONTRACT_ADDRESS } from "../contracts/lotteryContract";
@@ -37,13 +37,46 @@ export const AdminPanel = () => {
   const [priceTicketInPointValue, setPriceTicketInPointValue] = useState("");
   const [rewardInviterPointValue, setRewardInviterPointValue] = useState("");
   const [rewardInviterNumTicketValue, setRewardInviterNumTicketValue] = useState("");
+  
+  // State to track pending injection after approval
+  const [pendingInjection, setPendingInjection] = useState<{ lotteryId: number; amount: bigint } | null>(null);
+
+  // Auto-inject after approval is confirmed
+  useEffect(() => {
+    if (isApproveConfirmed && pendingInjection) {
+      const executeInjection = async () => {
+        await injectFunds(pendingInjection.lotteryId, pendingInjection.amount);
+        setPendingInjection(null);
+        setInjectLotteryId("");
+        setInjectAmount("");
+        // Refetch allowance after injection
+        setTimeout(() => refetchAllowance(), 2000);
+      };
+      executeInjection();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isApproveConfirmed, pendingInjection]);
 
   const handleInjectFunds = async () => {
     if (!injectLotteryId || !injectAmount) return;
     const amount = parsePoq(injectAmount, decimals);
-    await injectFunds(Number(injectLotteryId), amount);
-    setInjectLotteryId("");
-    setInjectAmount("");
+    const lotteryId = Number(injectLotteryId);
+    
+    // Check if approval is needed
+    if (allowance < amount) {
+      // Need to approve first
+      setPendingInjection({ lotteryId, amount });
+      await approve(LOTTERY_CONTRACT_ADDRESS, amount);
+      // Refetch allowance after approval
+      setTimeout(() => refetchAllowance(), 2000);
+    } else {
+      // Already approved, inject directly
+      await injectFunds(lotteryId, amount);
+      setInjectLotteryId("");
+      setInjectAmount("");
+      // Refetch allowance after injection
+      setTimeout(() => refetchAllowance(), 2000);
+    }
   };
 
   const handleSetAddresses = async () => {
@@ -85,14 +118,6 @@ export const AdminPanel = () => {
     setTimeout(() => refetchPointsParams(), 2000);
   };
 
-  const handleApprove = async () => {
-    const maxAmount = BigInt("0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
-    await approve(LOTTERY_CONTRACT_ADDRESS, maxAmount);
-    setTimeout(() => refetchAllowance(), 2000);
-  };
-
-  const needsApproval = allowance < BigInt(10 ** 30); // Check if allowance is very small
-
   return (
     <div className="admin-panel">
       <h2>Admin Functions</h2>
@@ -102,17 +127,14 @@ export const AdminPanel = () => {
           <span>Your {symbol} Balance:</span>
           <span className="balance-value">{formatPoq(balance, decimals)} {symbol}</span>
         </div>
-        {needsApproval && (
-          <button
-            className="approve-button"
-            onClick={handleApprove}
-            disabled={isApproving}
-          >
-            {isApproving ? "Approving..." : `Approve ${symbol} for Contract`}
-          </button>
-        )}
-        {!needsApproval && (
-          <div className="approved-badge">✓ Approved</div>
+        {injectAmount && (
+          <div className="allowance-info">
+            <span>Current Allowance:</span>
+            <span className="allowance-value">{formatPoq(allowance, decimals)} {symbol}</span>
+            {allowance < parsePoq(injectAmount, decimals) && (
+              <span className="approval-note">(Will approve {injectAmount} {symbol} before injection)</span>
+            )}
+          </div>
         )}
       </div>
 
@@ -138,10 +160,28 @@ export const AdminPanel = () => {
         </div>
         <button
           onClick={handleInjectFunds}
-          disabled={isPending || isConfirming || !injectLotteryId || !injectAmount}
+          disabled={
+            isPending || 
+            isConfirming || 
+            isApproving || 
+            !injectLotteryId || 
+            !injectAmount ||
+            (pendingInjection !== null)
+          }
         >
-          {isPending || isConfirming ? "Processing..." : "Inject Funds"}
+          {isApproving 
+            ? "Approving..." 
+            : pendingInjection !== null
+            ? "Waiting for approval confirmation..."
+            : isPending || isConfirming
+            ? "Processing..."
+            : "Inject Funds"}
         </button>
+        {pendingInjection && (
+          <div className="info-message" style={{ marginTop: "10px" }}>
+            Approval confirmed. Injecting funds...
+          </div>
+        )}
       </div>
 
       <div className="admin-section">
