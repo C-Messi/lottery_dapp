@@ -30,14 +30,14 @@ export const TARGET_CHAIN_ID = 84532; // Base Sepolia
  * Lottery Contract Address
  * Update this when deploying to a different chain or using a different lottery contract
  */
-export const LOTTERY_CONTRACT_ADDRESS = "0x0038A58F62d78d32b861eb7bADEF2fD495C62256" as const; // Base Sepolia
+export const LOTTERY_CONTRACT_ADDRESS = "0xcBB92739C1563822e6eEFC69883E9bBF1CC4Fd14" as const; // Base Sepolia
 // export const LOTTERY_CONTRACT_ADDRESS = "0xdedfbb63fed90fd557d85f86335d2bc3c33c4ae8" as const; // BSC Testnet
 
 /**
  * ERC20 Token Contract Address
  * Update this when using a different token contract
  */
-export const ERC20_CONTRACT_ADDRESS = "0xe288342f6064595ACA5bD7aF6feEA7766D079454" as const; // Base Sepolia
+export const ERC20_CONTRACT_ADDRESS = "0x23E49efb323Cfd267754718CEf59D73Ded13d077" as const; // Base Sepolia
 // export const ERC20_CONTRACT_ADDRESS = "0x5d2803cf9e86d28a9a98f4864858145e4d6c188b" as const; // BSC Testnet
 
 // ============================================
