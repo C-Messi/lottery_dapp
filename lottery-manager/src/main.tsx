@@ -19,7 +19,7 @@ const queryClient = new QueryClient();
 // and import/add the corresponding chain object here
 export const config = getDefaultConfig({
   appName: "PoqLottery Manager",
-  projectId: "YOUR_WALLETCONNECT_PROJECT_ID", // 在 WalletConnect Cloud 申请
+  projectId: "c46d6dd8bb4b4c2d56e8bf30f8355883", // 在 WalletConnect Cloud 申请
   chains: [mainnet, baseSepolia, bscTestnet], // Add your target chain here
   transports: {
     [mainnet.id]: http(),
