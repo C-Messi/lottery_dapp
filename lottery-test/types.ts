@@ -21,6 +21,13 @@ export interface Round {
   pricePoints: number;
   status: RoundStatus;
   winningNumbers?: number[]; // Only if closed/claimable
+  // Contract fields
+  priceTicketInPoq?: bigint;
+  amountCollectedInPoq?: bigint;
+  firstTicketId?: bigint;
+  firstTicketIdNextLottery?: bigint;
+  finalNumber?: number; // Winning number from contract
+  lotteryStatus?: number; // Raw lottery status (0-3)
 }
 
 export interface UserState {
