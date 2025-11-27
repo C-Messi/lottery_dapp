@@ -85,14 +85,27 @@
       "enterAddress": "请输入邀请者地址",
       "invalidFormat": "地址格式无效。必须以 0x 开头且长度为 42 个字符。",
       "cannotSetSelf": "您不能将自己设置为邀请者",
-      "failedToSet": "设置邀请者失败"
-    }
+      "failedToSet": "设置邀请者失败",
+      "failedToCopy": "复制链接失败"
+    },
+    "myInviteLink": "我的邀请链接",
+    "copyInviteLink": "复制邀请链接",
+    "linkCopied": "✓ 链接已复制到剪贴板"
   },
   "status": {
     "pending": "待定",
     "open": "开放",
     "close": "关闭",
     "claimable": "可领取"
+  },
+  "inviteDialog": {
+    "title": "确认邀请者",
+    "message": "您即将设置您的邀请者。此操作只能执行一次，之后无法更改。",
+    "inviterAddress": "邀请者地址",
+    "warning": "⚠️ 警告：一旦设置，邀请者将无法更改。请确认地址正确。",
+    "confirm": "确认",
+    "cancel": "取消",
+    "processing": "处理中..."
   }
 }
 

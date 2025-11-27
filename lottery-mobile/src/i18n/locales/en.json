@@ -85,14 +85,27 @@
       "enterAddress": "Please enter an inviter address",
       "invalidFormat": "Invalid address format. Must start with 0x and be 42 characters long.",
       "cannotSetSelf": "You cannot set yourself as inviter",
-      "failedToSet": "Failed to set inviter"
-    }
+      "failedToSet": "Failed to set inviter",
+      "failedToCopy": "Failed to copy link"
+    },
+    "myInviteLink": "My Invite Link",
+    "copyInviteLink": "Copy Invite Link",
+    "linkCopied": "✓ Link copied to clipboard"
   },
   "status": {
     "pending": "Pending",
     "open": "Open",
     "close": "Close",
     "claimable": "Claimable"
+  },
+  "inviteDialog": {
+    "title": "Confirm Inviter",
+    "message": "You are about to set your inviter. This action can only be done once and cannot be changed later.",
+    "inviterAddress": "Inviter Address",
+    "warning": "⚠️ Warning: Once set, the inviter cannot be changed. Please verify the address is correct.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "processing": "Processing..."
   }
 }
 

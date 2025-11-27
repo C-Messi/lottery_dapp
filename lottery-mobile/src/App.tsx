@@ -7,8 +7,10 @@ import { MyTickets } from "./components/MyTickets";
 import { PointsSystem } from "./components/PointsSystem";
 import { BottomNav, type TabType } from "./components/BottomNav";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
+import { InviteConfirmDialog } from "./components/InviteConfirmDialog";
 import { usePoints } from "./hooks/usePoints";
 import { useLottery } from "./hooks/useLottery";
+import { useInviteLink } from "./hooks/useInviteLink";
 import "./App.css";
 
 function App() {
@@ -17,6 +19,9 @@ function App() {
   const { pointBalance, priceTicketInPoint, refetchAll: refetchPoints } = usePoints();
   const [selectedLotteryId, setSelectedLotteryId] = useState<number | undefined>(currentLotteryId);
   const [activeTab, setActiveTab] = useState<TabType>("pool");
+  
+  // Handle invite link logic
+  const { showConfirmDialog, pendingInviterAddress, handleConfirm, handleCancel, isProcessing } = useInviteLink();
   
   // Update selectedLotteryId when currentLotteryId changes
   useEffect(() => {
@@ -126,6 +131,16 @@ function App() {
           </main>
           <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
         </>
+      )}
+      
+      {/* Invite confirmation dialog */}
+      {showConfirmDialog && pendingInviterAddress && (
+        <InviteConfirmDialog
+          inviterAddress={pendingInviterAddress}
+          onConfirm={handleConfirm}
+          onCancel={handleCancel}
+          isProcessing={isProcessing}
+        />
       )}
     </div>
   );
