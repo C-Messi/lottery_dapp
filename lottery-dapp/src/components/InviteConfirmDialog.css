@@ -1,0 +1,225 @@
+.invite-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.invite-dialog {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border-radius: 16px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideUp 0.3s ease-out;
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.invite-dialog-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.invite-dialog-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.invite-dialog-content {
+  padding: 24px;
+}
+
+.invite-dialog-message {
+  margin: 0 0 20px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+}
+
+.invite-address-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.address-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.address-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #3b82f6;
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.5px;
+}
+
+.invite-dialog-warning {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(245, 158, 11, 0.9);
+  text-align: center;
+  padding: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.invite-dialog-actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dialog-button {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.confirm-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.confirm-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+.dialog-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Desktop optimizations */
+@media (min-width: 769px) {
+  .invite-dialog {
+    max-width: 450px;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .invite-dialog-overlay {
+    padding: 16px;
+  }
+  
+  .invite-dialog {
+    max-width: 100%;
+    border-radius: 12px;
+  }
+  
+  .invite-dialog-header {
+    padding: 16px 20px;
+  }
+  
+  .invite-dialog-header h3 {
+    font-size: 18px;
+  }
+  
+  .invite-dialog-content {
+    padding: 20px;
+  }
+  
+  .invite-dialog-message {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  
+  .invite-address-display {
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  
+  .address-label {
+    font-size: 12px;
+  }
+  
+  .address-value {
+    font-size: 14px;
+  }
+  
+  .invite-dialog-warning {
+    font-size: 12px;
+    padding: 10px;
+  }
+  
+  .invite-dialog-actions {
+    padding: 16px 20px;
+    gap: 10px;
+  }
+  
+  .dialog-button {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  
+  .dialog-button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}

@@ -4,8 +4,10 @@ import { LotteryCard } from "./components/LotteryCard";
 import { BuyTickets } from "./components/BuyTickets";
 import { MyTickets } from "./components/MyTickets";
 import { PointsSystem } from "./components/PointsSystem";
+import { InviteConfirmDialog } from "./components/InviteConfirmDialog";
 import { usePoints } from "./hooks/usePoints";
 import { useLottery } from "./hooks/useLottery";
+import { useInviteLink } from "./hooks/useInviteLink";
 import { useCurrentLotteryId, useCurrentTicketId } from "./hooks/useLotteryContract";
 import { useERC20Balance } from "./hooks/useERC20";
 import { LOTTERY_CONTRACT_ADDRESS } from "./contracts/lotteryContract";
@@ -20,6 +22,9 @@ function App() {
   const [testResult, setTestResult] = useState<string>("");
   // Shared lottery ID state for synchronization between LotteryCard and MyTickets
   const [selectedLotteryId, setSelectedLotteryId] = useState<number | undefined>(currentLotteryId);
+  
+  // Handle invite link logic
+  const { showConfirmDialog, pendingInviterAddress, handleConfirm, handleCancel, isProcessing } = useInviteLink();
   
   // Update selectedLotteryId when currentLotteryId changes
   useEffect(() => {
@@ -220,6 +225,16 @@ function App() {
           )}
         </div>
       </main>
+      
+      {/* Invite confirmation dialog */}
+      {showConfirmDialog && pendingInviterAddress && (
+        <InviteConfirmDialog
+          inviterAddress={pendingInviterAddress}
+          onConfirm={handleConfirm}
+          onCancel={handleCancel}
+          isProcessing={isProcessing}
+        />
+      )}
     </div>
   );
 }
