@@ -35,18 +35,38 @@ export const monadTestnet = defineChain({
   testnet: true,
 });
 
+// PopChain 主网 自定义链配置
+export const popChain = defineChain({
+  id: 7257,
+  name: "PopChain",
+  nativeCurrency: {
+    decimals: 18,
+    name: "POP",
+    symbol: "POP",
+  },
+  rpcUrls: {
+    default: {
+      http: ["https://rpc.popchain.pro"],
+    },
+  },
+  blockExplorers: {
+    default: { name: "PopChain Explorer", url: "https://scan.popchain.ai" },
+  },
+});
+
 // 这里创建 wagmi + rainbowkit 的配置
 // To change the chain, update TARGET_CHAIN_ID in config/contracts.ts
 // and import/add the corresponding chain object here
 export const config = getDefaultConfig({
   appName: "PoqLottery Manager",
   projectId: "c46d6dd8bb4b4c2d56e8bf30f8355883", // 在 WalletConnect Cloud 申请
-  chains: [mainnet, baseSepolia, bscTestnet, monadTestnet], // Add your target chain here
+  chains: [mainnet, baseSepolia, bscTestnet, monadTestnet, popChain], // Add your target chain here
   transports: {
     [mainnet.id]: http(),
     [baseSepolia.id]: http(), // Add transport for your target chain here
     [bscTestnet.id]: http(), // BSC Testnet transport
     [monadTestnet.id]: http(), // Monad Testnet transport
+    [popChain.id]: http(), // PopChain transport
   },
 });
 

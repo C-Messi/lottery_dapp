@@ -23,9 +23,11 @@
 // - Ethereum Mainnet: 1
 // - Ethereum Sepolia: 11155111
 // - Monad Testnet: 10143
-export const TARGET_CHAIN_ID = 84532; // Base Sepolia
+// - PopChain: 7257
+// export const TARGET_CHAIN_ID = 84532; // Base Sepolia
 // export const TARGET_CHAIN_ID = 97; // BSC Testnet
 // export const TARGET_CHAIN_ID = 10143; // Monad Testnet
+export const TARGET_CHAIN_ID = 7257; // PopChain
 
 // ============================================
 // Contract Addresses
@@ -35,9 +37,10 @@ export const TARGET_CHAIN_ID = 84532; // Base Sepolia
  * Lottery Contract Address
  * Update this when deploying to a different chain or using a different lottery contract
  */
-export const LOTTERY_CONTRACT_ADDRESS = "0xD972D7Fbe517fDb4cd0f8acb356E8AA88360D76b" as const; // Base Sepolia
+// export const LOTTERY_CONTRACT_ADDRESS = "0xD972D7Fbe517fDb4cd0f8acb356E8AA88360D76b" as const; // Base Sepolia
 // export const LOTTERY_CONTRACT_ADDRESS = "0xdedfbb63fed90fd557d85f86335d2bc3c33c4ae8" as const; // BSC Testnet
 // export const LOTTERY_CONTRACT_ADDRESS = "0xB84D9DC276651AD43385D4981bf11fAc1E1e1729" as const; // Monad Testnet
+export const LOTTERY_CONTRACT_ADDRESS = "0x03514F1D095491B5dF98eaf00aF4dC225F379185" as const; // PopChain - Update with actual address
 
 // ============================================
 // Random Generator Contract Addresses
@@ -47,10 +50,12 @@ export const LOTTERY_CONTRACT_ADDRESS = "0xD972D7Fbe517fDb4cd0f8acb356E8AA88360D
  * Drand Recoder Contract Address
  * Update this when deploying to a different address
  */
-export const DRAND_RECODER_CONTRACT_ADDRESS = "0x7C3e121274CD95701f5008682E3Ab0BfC9A66FC7" as const; // Base Sepolia
-export const DRAND_RECODER_CHAIN_ID = 84532; // Base Sepolia
+// export const DRAND_RECODER_CONTRACT_ADDRESS = "0x7C3e121274CD95701f5008682E3Ab0BfC9A66FC7" as const; // Base Sepolia
+// export const DRAND_RECODER_CHAIN_ID = 84532; // Base Sepolia
 // export const DRAND_RECODER_CONTRACT_ADDRESS = "0x7C3e121274CD95701f5008682E3Ab0BfC9A66FC7" as const; // Monad Testnet
 // export const DRAND_RECODER_CHAIN_ID = 10143; // Monad Testnet
+export const DRAND_RECODER_CONTRACT_ADDRESS = "0x6C12C9328688E08F7bc127eB7e7993C97D239f65" as const; // popchain
+export const DRAND_RECODER_CHAIN_ID = 7257; // popchain
 
 /**
  * Chainlink Random Generator Contract Address (BSC Testnet)

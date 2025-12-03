@@ -20,8 +20,10 @@
 // - Base Mainnet: 8453
 // - Ethereum Mainnet: 1
 // - Ethereum Sepolia: 11155111
-export const TARGET_CHAIN_ID = 84532; // Base Sepolia
+// - PopChain: 7257
+// export const TARGET_CHAIN_ID = 84532; // Base Sepolia
 // export const TARGET_CHAIN_ID = 97; // BSC Testnet
+export const TARGET_CHAIN_ID = 7257; // PopChain
 // ============================================
 // Contract Addresses
 // ============================================
@@ -30,9 +32,9 @@ export const TARGET_CHAIN_ID = 84532; // Base Sepolia
  * Lottery Contract Address
  * Update this when deploying to a different chain or using a different lottery contract
  */
-export const LOTTERY_CONTRACT_ADDRESS =
-  "0xD972D7Fbe517fDb4cd0f8acb356E8AA88360D76b" as const; // Base Sepolia
+// export const LOTTERY_CONTRACT_ADDRESS = "0xD972D7Fbe517fDb4cd0f8acb356E8AA88360D76b" as const; // Base Sepolia
 // export const LOTTERY_CONTRACT_ADDRESS = "0xdedfbb63fed90fd557d85f86335d2bc3c33c4ae8" as const; // BSC Testnet
+export const LOTTERY_CONTRACT_ADDRESS = "0x03514F1D095491B5dF98eaf00aF4dC225F379185" as const; // PopChain 
 
 // ============================================
 // Configuration Object
