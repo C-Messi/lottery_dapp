@@ -3,7 +3,7 @@ import { useAdmin } from "../hooks/useAdmin";
 import { formatPoq, parsePoq } from "../utils/format";
 import "./AdminPanel.css";
 
-// Native token decimals (ETH/POQ)
+// Native token decimals (ETH/POP)
 const NATIVE_TOKEN_DECIMALS = 18;
 
 export const AdminPanel = () => {
@@ -108,7 +108,7 @@ export const AdminPanel = () => {
             onChange={(e) => setInjectAmount(e.target.value)}
             placeholder="Enter amount in native token"
           />
-          <small>Uses native token (ETH/POQ), no approval needed</small>
+          <small>Uses native token (ETH/POP), no approval needed</small>
         </div>
         <button
           onClick={handleInjectFunds}

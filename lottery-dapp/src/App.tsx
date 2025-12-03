@@ -126,7 +126,7 @@ function App() {
     <div className="app">
       <header className="app-header">
         <div className="header-content">
-          <h1>🎰 POQ Lottery</h1>
+          <h1>🎰 POP Lottery</h1>
           <div className="header-actions">
             <button 
               onClick={handleTestLotteryId}

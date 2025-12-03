@@ -5,7 +5,7 @@ export const mockCurrentLottery: Lottery = {
   status: LotteryStatus.Open,
   startTime: BigInt(Math.floor(Date.now() / 1000) - 86400), // 1 day ago
   endTime: BigInt(Math.floor(Date.now() / 1000) + 86400), // 1 day from now
-  priceTicketInPoq: BigInt("1000000000000000000"), // 1 POQ
+  priceTicketInPoq: BigInt("1000000000000000000"), // 1 POP
   rewardsBreakdown: [
     BigInt(200), // 1 matching: 2%
     BigInt(300), // 2 matching: 3%
@@ -16,12 +16,12 @@ export const mockCurrentLottery: Lottery = {
   ],
   treasuryFee: BigInt(500), // 5%
   poqPerBracket: [
-    BigInt("10000000000000000000"), // 10 POQ
-    BigInt("50000000000000000000"), // 50 POQ
-    BigInt("100000000000000000000"), // 100 POQ
-    BigInt("500000000000000000000"), // 500 POQ
-    BigInt("2000000000000000000000"), // 2000 POQ
-    BigInt("10000000000000000000000"), // 10000 POQ
+    BigInt("10000000000000000000"), // 10 POP
+    BigInt("50000000000000000000"), // 50 POP
+    BigInt("100000000000000000000"), // 100 POP
+    BigInt("500000000000000000000"), // 500 POP
+    BigInt("2000000000000000000000"), // 2000 POP
+    BigInt("10000000000000000000000"), // 10000 POP
   ],
   countWinnersPerBracket: [
     BigInt(10),
@@ -33,7 +33,7 @@ export const mockCurrentLottery: Lottery = {
   ],
   firstTicketId: BigInt(1000),
   firstTicketIdNextLottery: BigInt(2000),
-  amountCollectedInPoq: BigInt("5000000000000000000000"), // 5000 POQ
+  amountCollectedInPoq: BigInt("5000000000000000000000"), // 5000 POP
   finalNumber: 0,
 };
 

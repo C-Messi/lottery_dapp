@@ -10,7 +10,7 @@ export const formatPoq = (amount: bigint): string => {
   const whole = amount / divisor;
   const remainder = amount % divisor;
   const decimals = Number(remainder) / Number(divisor);
-  return `${whole.toString()}.${decimals.toFixed(3).slice(2)} POQ`;
+  return `${whole.toString()}.${decimals.toFixed(3).slice(2)} POP`;
 };
 
 export const formatTicketNumber = (number: number): string => {

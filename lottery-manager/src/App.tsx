@@ -12,7 +12,7 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>PoqLottery Manager</h1>
+        <h1>PopLottery Manager</h1>
         <ConnectButton />
       </header>
 

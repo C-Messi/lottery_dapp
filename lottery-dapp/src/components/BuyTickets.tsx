@@ -110,7 +110,7 @@ export const BuyTickets = ({ lottery, onBuyTickets, isBuyingTickets = false, buy
               opacity: isOpen ? 1 : 0.5,
             }}
           >
-            POQ
+            POP
           </button>
           <button
             onClick={() => setIsPoint(true)}

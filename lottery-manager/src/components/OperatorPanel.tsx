@@ -5,7 +5,7 @@ import { LotteryStatus } from "../types/lottery";
 import { formatPoq, formatDate, getStatusText } from "../utils/format";
 import "./OperatorPanel.css";
 
-// Native token decimals (ETH/POQ)
+// Native token decimals (ETH/POP)
 const NATIVE_TOKEN_DECIMALS = 18;
 
 export const OperatorPanel = () => {
@@ -138,11 +138,11 @@ export const OperatorPanel = () => {
           </div>
           <div className="constant-item">
             <div className="constant-label">maxPriceTicketInCake</div>
-            <div className="constant-value">{formatPoq(INDEX_VALUES.maxPriceTicketInCake)} POQ (50 ether)</div>
+            <div className="constant-value">{formatPoq(INDEX_VALUES.maxPriceTicketInCake)} POP (50 ether)</div>
           </div>
           <div className="constant-item">
             <div className="constant-label">minPriceTicketInCake</div>
-            <div className="constant-value">{formatPoq(INDEX_VALUES.minPriceTicketInCake)} POQ (0.005 ether)</div>
+            <div className="constant-value">{formatPoq(INDEX_VALUES.minPriceTicketInCake)} POP (0.005 ether)</div>
           </div>
           <div className="constant-item">
             <div className="constant-label">pendingInjectionNextLottery</div>
@@ -150,7 +150,7 @@ export const OperatorPanel = () => {
               {isLoadingPendingInjection ? (
                 "Loading..."
               ) : pendingInjectionNextLottery !== undefined ? (
-                formatPoq(pendingInjectionNextLottery) + " POQ"
+                formatPoq(pendingInjectionNextLottery) + " POP"
               ) : (
                 "N/A"
               )}
@@ -178,8 +178,8 @@ export const OperatorPanel = () => {
             <div><strong>Status:</strong> {getStatusText(currentLottery.status)}</div>
             <div><strong>Start Time:</strong> {formatDate(currentLottery.startTime)}</div>
             <div><strong>End Time:</strong> {formatDate(currentLottery.endTime)}</div>
-            <div><strong>Ticket Price:</strong> {formatPoq(currentLottery.priceTicketInPoq)} POQ</div>
-            <div><strong>Amount Collected:</strong> {formatPoq(currentLottery.amountCollectedInPoq)} POQ</div>
+            <div><strong>Ticket Price:</strong> {formatPoq(currentLottery.priceTicketInPoq)} POP</div>
+            <div><strong>Amount Collected:</strong> {formatPoq(currentLottery.amountCollectedInPoq)} POP</div>
             <div><strong>Treasury Fee:</strong> {Number(currentLottery.treasuryFee) / 100}%</div>
           </div>
         </div>
@@ -201,7 +201,7 @@ export const OperatorPanel = () => {
           )}
         </div>
         <div className="form-group">
-          <label>Ticket Price (POQ):</label>
+          <label>Ticket Price (POP):</label>
           <input
             type="number"
             step="any"

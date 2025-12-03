@@ -1,5 +1,5 @@
 /**
- * Format POQ amount (assuming 18 decimals)
+ * Format POP amount (assuming 18 decimals)
  */
 export const formatPoq = (amount: bigint, decimals: number = 18): string => {
   const divisor = BigInt(10 ** decimals);
@@ -45,7 +45,7 @@ export const formatDate = (timestamp: bigint): string => {
 };
 
 /**
- * Parse POQ amount to bigint (assuming 18 decimals)
+ * Parse POP amount to bigint (assuming 18 decimals)
  */
 export const parsePoq = (amount: string, decimals: number = 18): bigint => {
   const [whole, decimal = ""] = amount.split(".");
