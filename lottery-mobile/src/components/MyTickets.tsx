@@ -159,7 +159,8 @@ export const MyTickets = ({ tickets, onClaim, currentLotteryId, selectedLotteryI
               abi: LOTTERY_ABI,
               functionName: "viewRewardsForTicketId",
               args: [BigInt(effectiveLotteryId), ticket.ticketId, bracket],
-              chainId: contractConfig.chainId as 1 | 97 | 84532,
+              // chainId: contractConfig.chainId as 1 | 97 | 84532,
+              chainId: contractConfig.chainId as 7257 | undefined,
             });
 
             if (reward) {
