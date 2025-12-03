@@ -9,7 +9,6 @@ import { usePoints } from "./hooks/usePoints";
 import { useLottery } from "./hooks/useLottery";
 import { useInviteLink } from "./hooks/useInviteLink";
 import { useCurrentLotteryId, useCurrentTicketId } from "./hooks/useLotteryContract";
-import { useERC20Balance } from "./hooks/useERC20";
 import { LOTTERY_CONTRACT_ADDRESS } from "./contracts/lotteryContract";
 import "./App.css";
 
@@ -17,7 +16,6 @@ function App() {
   const { currentLottery, myTickets, buyTickets, claimTickets, currentLotteryId, currentTicketId, isLoading, isBuyingTickets, isBuyConfirmed, buyTicketsError, isClaimingTickets, claimTicketsError } = useLottery();
   const { currentLotteryId: testLotteryId, refetch: refetchTest } = useCurrentLotteryId();
   const { currentTicketId: testCurrentTicketId, refetch: refetchCurrentTicketId } = useCurrentTicketId();
-  const { balance, symbol, decimals, refetch: refetchERC20 } = useERC20Balance();
   const { pointBalance, priceTicketInPoint, refetchAll: refetchPoints } = usePoints();
   const [testResult, setTestResult] = useState<string>("");
   // Shared lottery ID state for synchronization between LotteryCard and MyTickets
@@ -82,28 +80,6 @@ function App() {
     }
   };
 
-  const handleTestERC20Balance = async () => {
-    setTestResult("正在获取...");
-    try {
-      const result = await refetchERC20();
-      
-      if (result.error) {
-        setTestResult(`❌ 错误: ${result.error.message || "查询失败"}`);
-      } else {
-        const balanceValue = result.data || balance;
-        // Format balance using token decimals
-        const divisor = BigInt(10 ** decimals);
-        const whole = balanceValue / divisor;
-        const remainder = balanceValue % divisor;
-        const decimalsValue = Number(remainder) / Number(divisor);
-        const formattedBalance = `${whole.toString()}.${decimalsValue.toFixed(3).slice(2)} ${symbol}`;
-        setTestResult(`✅ ${symbol} 余额: ${formattedBalance}`);
-      }
-    } catch (error) {
-      setTestResult(`❌ 错误: ${error instanceof Error ? error.message : "未知错误"}`);
-    }
-  };
-
   const handleTestCurrentTicketId = async () => {
     setTestResult("正在获取...");
     try {
@@ -158,13 +134,6 @@ function App() {
               title="测试获取当前 Lottery ID"
             >
               🧪 测试 Lottery ID
-            </button>
-            <button 
-              onClick={handleTestERC20Balance}
-              className="test-button"
-              title="测试查询 ERC20 代币余额"
-            >
-              💰 测试 ERC20 余额
             </button>
             <button 
               onClick={handleTestCurrentTicketId}

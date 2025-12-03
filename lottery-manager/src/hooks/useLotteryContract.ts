@@ -17,22 +17,20 @@ const convertLotteryFromContract = (contractData: any): Lottery => {
   const startTime = getValue(contractData, "startTime") ?? getValue(contractData, 1);
   const endTime = getValue(contractData, "endTime") ?? getValue(contractData, 2);
   const priceTicketInPoq = getValue(contractData, "priceTicketInPoq") ?? getValue(contractData, 3);
-  const discountDivisor = getValue(contractData, "discountDivisor") ?? getValue(contractData, 4);
-  const rewardsBreakdown = getValue(contractData, "rewardsBreakdown") ?? getValue(contractData, 5);
-  const treasuryFee = getValue(contractData, "treasuryFee") ?? getValue(contractData, 6);
-  const poqPerBracket = getValue(contractData, "PoqPerBracket") ?? getValue(contractData, 7);
-  const countWinnersPerBracket = getValue(contractData, "countWinnersPerBracket") ?? getValue(contractData, 8);
-  const firstTicketId = getValue(contractData, "firstTicketId") ?? getValue(contractData, 9);
-  const firstTicketIdNextLottery = getValue(contractData, "firstTicketIdNextLottery") ?? getValue(contractData, 10);
-  const amountCollectedInPoq = getValue(contractData, "amountCollectedInPoq") ?? getValue(contractData, 11);
-  const finalNumber = getValue(contractData, "finalNumber") ?? getValue(contractData, 12);
+  const rewardsBreakdown = getValue(contractData, "rewardsBreakdown") ?? getValue(contractData, 4);
+  const treasuryFee = getValue(contractData, "treasuryFee") ?? getValue(contractData, 5);
+  const poqPerBracket = getValue(contractData, "PoqPerBracket") ?? getValue(contractData, 6);
+  const countWinnersPerBracket = getValue(contractData, "countWinnersPerBracket") ?? getValue(contractData, 7);
+  const firstTicketId = getValue(contractData, "firstTicketId") ?? getValue(contractData, 8);
+  const firstTicketIdNextLottery = getValue(contractData, "firstTicketIdNextLottery") ?? getValue(contractData, 9);
+  const amountCollectedInPoq = getValue(contractData, "amountCollectedInPoq") ?? getValue(contractData, 10);
+  const finalNumber = getValue(contractData, "finalNumber") ?? getValue(contractData, 11);
 
   return {
     status: Number(status) as LotteryStatus,
     startTime: typeof startTime === "bigint" ? startTime : BigInt(startTime.toString()),
     endTime: typeof endTime === "bigint" ? endTime : BigInt(endTime.toString()),
     priceTicketInPoq: typeof priceTicketInPoq === "bigint" ? priceTicketInPoq : BigInt(priceTicketInPoq.toString()),
-    discountDivisor: typeof discountDivisor === "bigint" ? discountDivisor : BigInt(discountDivisor.toString()),
     rewardsBreakdown: Array.isArray(rewardsBreakdown) ? rewardsBreakdown.map((r: any) => typeof r === "bigint" ? r : BigInt(r.toString())) : [],
     treasuryFee: typeof treasuryFee === "bigint" ? treasuryFee : BigInt(treasuryFee.toString()),
     poqPerBracket: Array.isArray(poqPerBracket) ? poqPerBracket.map((p: any) => typeof p === "bigint" ? p : BigInt(p.toString())) : [],

@@ -6,7 +6,6 @@ export const mockCurrentLottery: Lottery = {
   startTime: BigInt(Math.floor(Date.now() / 1000) - 86400), // 1 day ago
   endTime: BigInt(Math.floor(Date.now() / 1000) + 86400), // 1 day from now
   priceTicketInPoq: BigInt("1000000000000000000"), // 1 POQ
-  discountDivisor: BigInt(3000),
   rewardsBreakdown: [
     BigInt(200), // 1 matching: 2%
     BigInt(300), // 2 matching: 3%

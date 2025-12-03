@@ -1,6 +1,4 @@
-// Contract address is now imported from config
-export { ERC20_CONTRACT_ADDRESS } from "../config/contracts";
-
+// ERC20 ABI for querying token balances (used for LINK token in Chainlink Random)
 export const ERC20_ABI = [
   {
     inputs: [{ internalType: "address", name: "account", type: "address" }],

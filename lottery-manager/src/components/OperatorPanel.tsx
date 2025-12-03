@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { useOperator } from "../hooks/useOperator";
 import { useCurrentLotteryId, useLotteryInfo, usePendingInjectionNextLottery, useCurrentTicketId } from "../hooks/useLotteryContract";
-import { useERC20Balance } from "../hooks/useERC20";
 import { LotteryStatus } from "../types/lottery";
 import { formatPoq, formatDate, getStatusText } from "../utils/format";
 import "./OperatorPanel.css";
+
+// Native token decimals (ETH/POQ)
+const NATIVE_TOKEN_DECIMALS = 18;
 
 export const OperatorPanel = () => {
   const {
@@ -19,13 +21,11 @@ export const OperatorPanel = () => {
 
   const { currentLotteryId, refetch: refetchLotteryId } = useCurrentLotteryId();
   const { lottery: currentLottery, refetch: refetchLottery } = useLotteryInfo(currentLotteryId);
-  const { decimals } = useERC20Balance();
   const { pendingInjectionNextLottery, isLoading: isLoadingPendingInjection } = usePendingInjectionNextLottery();
   const { currentTicketId, isLoading: isLoadingCurrentTicketId } = useCurrentTicketId();
 
   const [endTime, setEndTime] = useState("");
   const [priceTicket, setPriceTicket] = useState("");
-  const [discountDivisor, setDiscountDivisor] = useState("500");
   const [rewardsBreakdown, setRewardsBreakdown] = useState(["2.5", "3.75", "6.25", "12.5", "25", "50"]);
   const [treasuryFee, setTreasuryFee] = useState("10");
   const [lotteryId, setLotteryId] = useState("");
@@ -45,21 +45,16 @@ export const OperatorPanel = () => {
   }, [currentLotteryId]);
 
   const handleStartLottery = async () => {
-    if (!endTime || !priceTicket || !discountDivisor || !treasuryFee) return;
+    if (!endTime || !priceTicket || !treasuryFee) return;
     
     // Convert date string to Unix timestamp (seconds)
     const endTimestamp = BigInt(Math.floor(new Date(endTime).getTime() / 1000));
     
-    // Convert ticket price: user input * 10^decimals
+    // Convert ticket price: user input * 10^18 (native token decimals)
     const priceValue = parseFloat(priceTicket);
     if (isNaN(priceValue)) return;
-    const multiplier = BigInt(10 ** decimals);
+    const multiplier = BigInt(10 ** NATIVE_TOKEN_DECIMALS);
     const price = BigInt(Math.floor(priceValue * Number(multiplier)));
-    
-    // Convert discount divisor: user input as number
-    const discountValue = parseFloat(discountDivisor);
-    if (isNaN(discountValue)) return;
-    const discount = BigInt(Math.floor(discountValue));
     
     // Convert rewards breakdown: user input percentage * 100 (e.g., 20% -> 2000 basis points)
     // Ensure all values are bigint, not strings
@@ -75,10 +70,9 @@ export const OperatorPanel = () => {
     if (isNaN(feePercentage)) return;
     const fee = BigInt(Math.floor(feePercentage * 100)); // Convert percentage to basis points
 
-    await startLottery(endTimestamp, price, discount, breakdown, fee);
+    await startLottery(endTimestamp, price, breakdown, fee);
     setEndTime("");
     setPriceTicket("");
-    setDiscountDivisor("500");
     setTreasuryFee("10");
     setRewardsBreakdown(["2.5", "3.75", "6.25", "12.5", "25", "50"]);
     setTimeout(() => {
@@ -107,7 +101,6 @@ export const OperatorPanel = () => {
 
   // Constants from OperatorInterface.md
   const CONSTANTS = {
-    MIN_DISCOUNT_DIVISOR: 300,
     MIN_LENGTH_LOTTERY: 1 * 60 * 60 - 5 * 60, // 1 hour - 5 minutes = 3300 seconds
     MAX_LENGTH_LOTTERY: 4 * 24 * 60 * 60 + 5 * 60, // 4 days + 5 minutes = 345900 seconds
     MAX_TREASURY_FEE: 3000, // 30%
@@ -127,10 +120,6 @@ export const OperatorPanel = () => {
       <div className="constants-section">
         <h3>Contract Constants & Index Values</h3>
         <div className="constants-grid">
-          <div className="constant-item">
-            <div className="constant-label">MIN_DISCOUNT_DIVISOR</div>
-            <div className="constant-value">{CONSTANTS.MIN_DISCOUNT_DIVISOR}</div>
-          </div>
           <div className="constant-item">
             <div className="constant-label">MIN_LENGTH_LOTTERY</div>
             <div className="constant-value">{CONSTANTS.MIN_LENGTH_LOTTERY} seconds (1 hour - 5 min)</div>
@@ -220,18 +209,7 @@ export const OperatorPanel = () => {
             onChange={(e) => setPriceTicket(e.target.value)}
             placeholder="Enter ticket price (e.g., 10)"
           />
-          <small>Will be multiplied by 10^{decimals || 18} automatically (Token decimals: {decimals || 18})</small>
-        </div>
-        <div className="form-group">
-          <label>Discount Divisor:</label>
-          <input
-            type="number"
-            step="1"
-            value={discountDivisor}
-            onChange={(e) => setDiscountDivisor(e.target.value)}
-            placeholder="Enter discount divisor (e.g., 300)"
-          />
-          <small>Minimum value: {CONSTANTS.MIN_DISCOUNT_DIVISOR} (used for calculating bulk ticket discounts)</small>
+          <small>Will be multiplied by 10^{NATIVE_TOKEN_DECIMALS} automatically (Native token decimals: {NATIVE_TOKEN_DECIMALS})</small>
         </div>
         <div className="form-group">
           <label>Rewards Breakdown (6 values, in percentage %):</label>
@@ -266,7 +244,7 @@ export const OperatorPanel = () => {
         </div>
             <button
               onClick={handleStartLottery}
-              disabled={isPending || isConfirming || !endTime || !priceTicket || !discountDivisor || !treasuryFee}
+              disabled={isPending || isConfirming || !endTime || !priceTicket || !treasuryFee}
             >
               {isPending || isConfirming ? "Processing..." : "Start Lottery"}
             </button>

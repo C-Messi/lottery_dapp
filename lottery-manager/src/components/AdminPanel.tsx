@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useAdmin } from "../hooks/useAdmin";
-import { useERC20Balance, useERC20Allowance, useERC20Approve } from "../hooks/useERC20";
-import { LOTTERY_CONTRACT_ADDRESS } from "../contracts/lotteryContract";
-import { formatPoq, parsePoq, formatAddress } from "../utils/format";
+import { formatPoq, parsePoq } from "../utils/format";
 import "./AdminPanel.css";
+
+// Native token decimals (ETH/POQ)
+const NATIVE_TOKEN_DECIMALS = 18;
 
 export const AdminPanel = () => {
   const {
@@ -22,10 +23,6 @@ export const AdminPanel = () => {
     error,
   } = useAdmin();
 
-  const { balance, symbol, decimals } = useERC20Balance();
-  const { allowance, refetch: refetchAllowance } = useERC20Allowance(LOTTERY_CONTRACT_ADDRESS);
-  const { approve, isPending: isApproving, isConfirmed: isApproveConfirmed } = useERC20Approve();
-
   const [injectLotteryId, setInjectLotteryId] = useState("");
   const [injectAmount, setInjectAmount] = useState("");
   const [operatorAddress, setOperatorAddress] = useState("");
@@ -37,46 +34,16 @@ export const AdminPanel = () => {
   const [priceTicketInPointValue, setPriceTicketInPointValue] = useState("");
   const [rewardInviterPointValue, setRewardInviterPointValue] = useState("");
   const [rewardInviterNumTicketValue, setRewardInviterNumTicketValue] = useState("");
-  
-  // State to track pending injection after approval
-  const [pendingInjection, setPendingInjection] = useState<{ lotteryId: number; amount: bigint } | null>(null);
-
-  // Auto-inject after approval is confirmed
-  useEffect(() => {
-    if (isApproveConfirmed && pendingInjection) {
-      const executeInjection = async () => {
-        await injectFunds(pendingInjection.lotteryId, pendingInjection.amount);
-        setPendingInjection(null);
-        setInjectLotteryId("");
-        setInjectAmount("");
-        // Refetch allowance after injection
-        setTimeout(() => refetchAllowance(), 2000);
-      };
-      executeInjection();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isApproveConfirmed, pendingInjection]);
 
   const handleInjectFunds = async () => {
     if (!injectLotteryId || !injectAmount) return;
-    const amount = parsePoq(injectAmount, decimals);
+    const amount = parsePoq(injectAmount, NATIVE_TOKEN_DECIMALS);
     const lotteryId = Number(injectLotteryId);
     
-    // Check if approval is needed
-    if (allowance < amount) {
-      // Need to approve first
-      setPendingInjection({ lotteryId, amount });
-      await approve(LOTTERY_CONTRACT_ADDRESS, amount);
-      // Refetch allowance after approval
-      setTimeout(() => refetchAllowance(), 2000);
-    } else {
-      // Already approved, inject directly
-      await injectFunds(lotteryId, amount);
-      setInjectLotteryId("");
-      setInjectAmount("");
-      // Refetch allowance after injection
-      setTimeout(() => refetchAllowance(), 2000);
-    }
+    // Now uses native token (payable), no approval needed
+    await injectFunds(lotteryId, amount);
+    setInjectLotteryId("");
+    setInjectAmount("");
   };
 
   const handleSetAddresses = async () => {
@@ -93,8 +60,8 @@ export const AdminPanel = () => {
 
   const handleSetPriceRange = async () => {
     if (!minPrice || !maxPrice) return;
-    const min = parsePoq(minPrice, decimals);
-    const max = parsePoq(maxPrice, decimals);
+    const min = parsePoq(minPrice, NATIVE_TOKEN_DECIMALS);
+    const max = parsePoq(maxPrice, NATIVE_TOKEN_DECIMALS);
     await setMinAndMaxTicketPrice(min, max);
     setMinPrice("");
     setMaxPrice("");
@@ -122,24 +89,8 @@ export const AdminPanel = () => {
     <div className="admin-panel">
       <h2>Admin Functions</h2>
 
-      <div className="balance-section">
-        <div className="balance-info">
-          <span>Your {symbol} Balance:</span>
-          <span className="balance-value">{formatPoq(balance, decimals)} {symbol}</span>
-        </div>
-        {injectAmount && (
-          <div className="allowance-info">
-            <span>Current Allowance:</span>
-            <span className="allowance-value">{formatPoq(allowance, decimals)} {symbol}</span>
-            {allowance < parsePoq(injectAmount, decimals) && (
-              <span className="approval-note">(Will approve {injectAmount} {symbol} before injection)</span>
-            )}
-          </div>
-        )}
-      </div>
-
       <div className="admin-section">
-        <h3>Inject Funds</h3>
+        <h3>Inject Funds (Native Token)</h3>
         <div className="form-group">
           <label>Lottery ID:</label>
           <input
@@ -150,38 +101,21 @@ export const AdminPanel = () => {
           />
         </div>
         <div className="form-group">
-          <label>Amount ({symbol}):</label>
+          <label>Amount (Native Token):</label>
           <input
             type="text"
             value={injectAmount}
             onChange={(e) => setInjectAmount(e.target.value)}
-            placeholder="Enter amount"
+            placeholder="Enter amount in native token"
           />
+          <small>Uses native token (ETH/POQ), no approval needed</small>
         </div>
         <button
           onClick={handleInjectFunds}
-          disabled={
-            isPending || 
-            isConfirming || 
-            isApproving || 
-            !injectLotteryId || 
-            !injectAmount ||
-            (pendingInjection !== null)
-          }
+          disabled={isPending || isConfirming || !injectLotteryId || !injectAmount}
         >
-          {isApproving 
-            ? "Approving..." 
-            : pendingInjection !== null
-            ? "Waiting for approval confirmation..."
-            : isPending || isConfirming
-            ? "Processing..."
-            : "Inject Funds"}
+          {isPending || isConfirming ? "Processing..." : "Inject Funds"}
         </button>
-        {pendingInjection && (
-          <div className="info-message" style={{ marginTop: "10px" }}>
-            Approval confirmed. Injecting funds...
-          </div>
-        )}
       </div>
 
       <div className="admin-section">
@@ -224,7 +158,7 @@ export const AdminPanel = () => {
       <div className="admin-section">
         <h3>Set Ticket Price Range</h3>
         <div className="form-group">
-          <label>Min Price ({symbol}):</label>
+          <label>Min Price (Native Token):</label>
           <input
             type="text"
             value={minPrice}
@@ -233,7 +167,7 @@ export const AdminPanel = () => {
           />
         </div>
         <div className="form-group">
-          <label>Max Price ({symbol}):</label>
+          <label>Max Price (Native Token):</label>
           <input
             type="text"
             value={maxPrice}

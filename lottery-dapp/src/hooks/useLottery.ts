@@ -4,7 +4,6 @@ import { mockCurrentLottery } from "../data/mockData";
 import { useCurrentLotteryId, useLotteryInfo, useUserTickets, useCurrentTicketId } from "./useLotteryContract";
 import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from "../contracts/lotteryContract";
 import { contractConfig } from "../config/contracts";
-import { useERC20Allowance, useERC20Approve } from "./useERC20";
 
 export const useLottery = () => {
   // Get current lottery ID from contract
@@ -22,15 +21,6 @@ export const useLottery = () => {
   // Use contract data if available, otherwise fallback to mock
   const currentLottery = contractLottery || mockCurrentLottery;
   const isLoading = isLoadingLotteryId || isLoadingLottery || isLoadingTickets || isLoadingCurrentTicketId;
-
-  // Check ERC20 allowance for lottery contract
-  const { allowance, refetch: refetchAllowance } = useERC20Allowance(LOTTERY_CONTRACT_ADDRESS);
-  
-  // Approve hook
-  const { approve: approveERC20, isPending: isApproving, hash: approveHash } = useERC20Approve();
-  const { isLoading: isConfirmingApprove, isSuccess: isApproveConfirmed } = useWaitForTransactionReceipt({
-    hash: approveHash,
-  });
   
   // Write contract for buying tickets
   const { writeContract: writeBuyTickets, data: buyTicketsHash, isPending: isBuyingTickets, error: buyTicketsError } = useWriteContract();
@@ -72,13 +62,6 @@ export const useLottery = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Refetch allowance when approval is confirmed
-  useEffect(() => {
-    if (isApproveConfirmed) {
-      refetchAllowance();
-    }
-  }, [isApproveConfirmed, refetchAllowance]);
-
   // Refetch tickets when buy is confirmed
   useEffect(() => {
     if (isBuyConfirmed) {
@@ -101,53 +84,20 @@ export const useLottery = () => {
       throw new Error("Invalid lottery ID or ticket numbers");
     }
 
-    // If using points, no need to check allowance
-    if (!isPoint) {
-      // Calculate total cost
-      const totalCost = BigInt(numbers.length) * currentLottery.priceTicketInPoq;
-
-      // Check if allowance is sufficient
-      if (allowance < totalCost) {
-        // Approve the exact amount needed for this purchase
-        const approveAmount = totalCost;
-        approveERC20(LOTTERY_CONTRACT_ADDRESS, approveAmount);
-        
-        // Wait for approval transaction to be confirmed
-        // Poll for allowance to be updated
-        const maxWaitTime = 60000; // 60 seconds
-        const pollInterval = 1000; // 1 second
-        let elapsed = 0;
-        let approvalSuccess = false;
-        
-        while (elapsed < maxWaitTime) {
-          await new Promise((resolve) => setTimeout(resolve, pollInterval));
-          elapsed += pollInterval;
-          
-          // Refetch allowance to check if approval went through
-          const result = await refetchAllowance();
-          const updatedAllowance = result.data || BigInt(0);
-          
-          if (updatedAllowance >= totalCost) {
-            approvalSuccess = true;
-            break; // Approval successful
-          }
-        }
-        
-        if (!approvalSuccess) {
-          throw new Error("Approval transaction timeout or failed");
-        }
-      }
-    }
+    // Calculate total cost
+    const totalCost = BigInt(numbers.length) * currentLottery.priceTicketInPoq;
 
     // Convert numbers to uint32 array
     const ticketNumbers = numbers.map((n) => Number(n));
 
     // Call buyTickets on the contract with isPoint parameter
+    // Now uses native token (payable), so we pass value for non-point purchases
     writeBuyTickets({
       address: LOTTERY_CONTRACT_ADDRESS,
       abi: LOTTERY_ABI,
       functionName: "buyTickets",
       args: [BigInt(currentLotteryId), ticketNumbers, isPoint],
+      value: isPoint ? BigInt(0) : totalCost,
       chainId: contractConfig.chainId,
     });
   };
@@ -182,7 +132,7 @@ export const useLottery = () => {
     claimTickets,
     currentLotteryId,
     currentTicketId,
-    isBuyingTickets: isBuyingTickets || isConfirmingBuy || isApproving || isConfirmingApprove,
+    isBuyingTickets: isBuyingTickets || isConfirmingBuy,
     isBuyConfirmed,
     buyTicketsError,
     isClaimingTickets: isClaimingTickets || isConfirmingClaim,
@@ -191,7 +141,6 @@ export const useLottery = () => {
       refetchLotteryId();
       refetchLottery();
       refetchTickets();
-      refetchAllowance();
       refetchCurrentTicketId();
     },
   };

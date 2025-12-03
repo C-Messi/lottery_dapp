@@ -9,13 +9,14 @@ export const useAdmin = () => {
     hash,
   });
 
-  // Inject Funds
+  // Inject Funds (payable - uses native token)
   const injectFunds = async (lotteryId: number, amount: bigint) => {
     return writeContract({
       address: LOTTERY_CONTRACT_ADDRESS,
       abi: LOTTERY_ABI,
       functionName: "injectFunds",
-      args: [BigInt(lotteryId), amount],
+      args: [BigInt(lotteryId)],
+      value: amount,
       chainId: contractConfig.chainId,
     });
   };

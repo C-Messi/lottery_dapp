@@ -12,7 +12,6 @@ export interface Lottery {
   startTime: bigint;
   endTime: bigint;
   priceTicketInPoq: bigint;
-  discountDivisor: bigint;
   rewardsBreakdown: bigint[];
   treasuryFee: bigint;
   poqPerBracket: bigint[];

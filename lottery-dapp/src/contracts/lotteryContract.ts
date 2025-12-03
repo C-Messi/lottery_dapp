@@ -19,7 +19,6 @@ export const LOTTERY_ABI = [
           { internalType: "uint256", name: "startTime", type: "uint256" },
           { internalType: "uint256", name: "endTime", type: "uint256" },
           { internalType: "uint256", name: "priceTicketInPoq", type: "uint256" },
-          { internalType: "uint256", name: "discountDivisor", type: "uint256" },
           { internalType: "uint256[6]", name: "rewardsBreakdown", type: "uint256[6]" },
           { internalType: "uint256", name: "treasuryFee", type: "uint256" },
           { internalType: "uint256[6]", name: "PoqPerBracket", type: "uint256[6]" },
@@ -85,7 +84,7 @@ export const LOTTERY_ABI = [
     ],
     name: "buyTickets",
     outputs: [],
-    stateMutability: "nonpayable",
+    stateMutability: "payable",
     type: "function",
   },
   {

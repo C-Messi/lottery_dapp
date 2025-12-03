@@ -20,7 +20,6 @@ export const LOTTERY_ABI = [
           { internalType: "uint256", name: "startTime", type: "uint256" },
           { internalType: "uint256", name: "endTime", type: "uint256" },
           { internalType: "uint256", name: "priceTicketInPoq", type: "uint256" },
-          { internalType: "uint256", name: "discountDivisor", type: "uint256" },
           { internalType: "uint256[6]", name: "rewardsBreakdown", type: "uint256[6]" },
           { internalType: "uint256", name: "treasuryFee", type: "uint256" },
           { internalType: "uint256[6]", name: "PoqPerBracket", type: "uint256[6]" },
@@ -56,11 +55,10 @@ export const LOTTERY_ABI = [
   {
     inputs: [
       { internalType: "uint256", name: "_lotteryId", type: "uint256" },
-      { internalType: "uint256", name: "_amount", type: "uint256" },
     ],
     name: "injectFunds",
     outputs: [],
-    stateMutability: "nonpayable",
+    stateMutability: "payable",
     type: "function",
   },
   {
@@ -129,8 +127,7 @@ export const LOTTERY_ABI = [
   {
     inputs: [
       { internalType: "uint256", name: "_endTime", type: "uint256" },
-      { internalType: "uint256", name: "_priceTicketInCake", type: "uint256" },
-      { internalType: "uint256", name: "_discountDivisor", type: "uint256" },
+      { internalType: "uint256", name: "_priceTicketInPoq", type: "uint256" },
       { internalType: "uint256[6]", name: "_rewardsBreakdown", type: "uint256[6]" },
       { internalType: "uint256", name: "_treasuryFee", type: "uint256" },
     ],
