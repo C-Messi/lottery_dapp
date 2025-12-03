@@ -1,0 +1,33 @@
+server:
+  port: 8080
+  mode: debug
+
+database:
+  host: localhost
+  port: 5432
+  user: lottery
+  password: lottery123
+  dbname: lottery_analytics
+  max_open_conns: 100
+  max_idle_conns: 10
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+
+blockchain:
+  rpc_url: "https://rpc.example.com"
+  ws_url: "wss://ws.example.com"
+  chain_id: 1
+  lottery_contract: "0x0000000000000000000000000000000000000000"
+  token_contract: "0x0000000000000000000000000000000000000000"
+  start_block: 0
+  confirmations: 12
+  poll_interval: 15
+
+cors:
+  allowed_origins:
+    - "http://localhost:5173"
+    - "http://localhost:3000"
