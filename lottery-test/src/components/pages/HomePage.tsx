@@ -117,7 +117,7 @@ export const HomePage = ({
     await onBuy([], bulkCount, currency);
   };
 
-  const pricePoq = Number(round.priceTicketInPoq) / 1e18;
+  const pricePoq = round.priceTicketInPoq ? Number(round.priceTicketInPoq) / 1e18 : 0;
   const pricePoints = priceTicketInPoint ? Number(priceTicketInPoint) : 0;
   const price = currency === 'poq' ? pricePoq : pricePoints;
   const totalCost = mode === 'manual' ? price : price * bulkCount;

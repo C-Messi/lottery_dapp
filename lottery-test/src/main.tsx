@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { WagmiProvider, http } from "wagmi";
 import { defineChain } from "viem";
-import { baseSepolia } from "wagmi/chains";
+// import { baseSepolia } from "wagmi/chains";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   getDefaultConfig,
@@ -40,11 +40,11 @@ export const popChain = defineChain({
 const wagmiConfig = getDefaultConfig({
   appName: "PoqLottery Test",
   projectId: "c46d6dd8bb4b4c2d56e8bf30f8355883",
-  chains: [baseSepolia],
-  // chains: [popChain],
+  // chains: [baseSepolia],
+  chains: [popChain],
   transports: {
-    [baseSepolia.id]: http(),
-    // [popChain.id]: http(),
+    // [baseSepolia.id]: http(),
+    [popChain.id]: http(),
   },
 });
 
