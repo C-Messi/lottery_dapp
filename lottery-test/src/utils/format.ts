@@ -1,4 +1,4 @@
-import { LotteryStatus } from "../types/lottery";
+import { LotteryStatus } from "../types";
 
 export const formatAddress = (address: string): string => {
   if (!address) return "";

@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
-import { Round } from '../../types';
-import { LotteryStatus } from '../types/lottery';
-import type { Lottery } from '../types/lottery';
+import { Round, LotteryStatus } from '../types';
+import type { Lottery } from '../types';
 
 interface UseLotteryDataProps {
   currentLottery: Lottery | undefined;

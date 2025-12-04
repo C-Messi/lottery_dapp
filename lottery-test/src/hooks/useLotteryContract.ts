@@ -1,8 +1,8 @@
 import { useReadContract, useAccount } from "wagmi";
 import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from "../contracts/lotteryContract";
 import { contractConfig } from "../config/contracts";
-import type { Lottery } from "../types/lottery";
-import { LotteryStatus } from "../types/lottery";
+import type { Lottery } from "../types";
+import { LotteryStatus } from "../types";
 
 // Convert contract Lottery struct to our Lottery type
 const convertLotteryFromContract = (contractData: any): Lottery => {

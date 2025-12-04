@@ -1,6 +1,4 @@
-import { 
-  IconTicket, IconHistory, IconGift, IconWallet
-} from '../ui/Icons';
+import { IconTicket, IconHistory, IconGift, IconWallet } from '../ui/Icons';
 
 interface BottomNavProps {
   activeTab: string;
@@ -37,4 +35,3 @@ export const BottomNav = ({ activeTab, setActiveTab }: BottomNavProps) => {
     </div>
   );
 };
-

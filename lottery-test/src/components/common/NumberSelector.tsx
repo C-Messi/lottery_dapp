@@ -24,7 +24,6 @@ export const NumberSelector = ({ selected, onSelect, onRandom }: NumberSelectorP
         </button>
       </div>
       
-      {/* Slots */}
       <div className="flex justify-between gap-1">
         {selected.map((num, idx) => (
           <button
@@ -42,7 +41,6 @@ export const NumberSelector = ({ selected, onSelect, onRandom }: NumberSelectorP
         ))}
       </div>
 
-      {/* Numpad */}
       <div className="grid grid-cols-5 gap-3">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((num) => (
           <button
@@ -57,4 +55,3 @@ export const NumberSelector = ({ selected, onSelect, onRandom }: NumberSelectorP
     </div>
   );
 };
-

@@ -14,4 +14,3 @@ export const Notification = ({ message }: NotificationProps) => {
     </div>
   );
 };
-

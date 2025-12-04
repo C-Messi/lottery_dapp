@@ -4,6 +4,7 @@ import { mockCurrentLottery } from "../data/mockData";
 import { useCurrentLotteryId, useLotteryInfo, useUserTickets, useCurrentTicketId } from "./useLotteryContract";
 import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from "../contracts/lotteryContract";
 import { contractConfig } from "../config/contracts";
+import type { Lottery } from "../types";
 
 export const useLottery = () => {
   // Get current lottery ID from contract

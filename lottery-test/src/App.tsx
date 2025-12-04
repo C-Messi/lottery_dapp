@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useAccount, useChains } from 'wagmi';
 import { PastRoundStats } from './types';
-import { generateHistory } from './services/mockData';
-import { useLottery } from './src/hooks/useLottery';
-import { useERC20Balance } from './src/hooks/useERC20';
-import { usePoints } from './src/hooks/usePoints';
-import { useBuyTickets } from './src/hooks/useBuyTickets';
-import { useLotteryData } from './src/hooks/useLotteryData';
-import { useNotification } from './src/hooks/useNotification';
-import { useInviteLink } from './src/hooks/useInviteLink';
+import { generateHistory } from './data/mockData';
+import { useLottery } from './hooks/useLottery';
+import { useERC20Balance } from './hooks/useERC20';
+import { usePoints } from './hooks/usePoints';
+import { useBuyTickets } from './hooks/useBuyTickets';
+import { useLotteryData } from './hooks/useLotteryData';
+import { useNotification } from './hooks/useNotification';
+import { useInviteLink } from './hooks/useInviteLink';
 import { Header } from './components/layout/Header';
 import { BottomNav } from './components/layout/BottomNav';
 import { Notification } from './components/layout/Notification';
@@ -23,50 +23,42 @@ const App: React.FC = () => {
   const [history] = useState<PastRoundStats[]>(generateHistory());
   const [selectedLotteryId, setSelectedLotteryId] = useState<number | undefined>(undefined);
   
-  // Get connected chain info for native token symbol
   const { isConnected, chain } = useAccount();
   const chains = useChains();
   
-  // Get native token symbol from connected chain
   const nativeSymbol = isConnected && chain ? chain.nativeCurrency?.symbol : '';
   
-  // Contract hooks
   const { currentLottery, myTickets, isLoading: isLoadingLottery, buyTickets, claimTickets, currentLotteryId, currentTicketId, isBuyingTickets, isBuyConfirmed, isClaimingTickets, claimTicketsError } = useLottery();
   const { balance: poqBalance, symbol } = useERC20Balance();
   const { pointBalance, priceTicketInPoint, setInviter, isPending: isSettingInviter, inviter, rewardInviterPoint, rewardInviterNumTicket, inviteTicketBalance, remainingTicketsForReward, refetchAll: refetchPoints } = usePoints();
   const { notification, showNotification } = useNotification();
   
-  // Invite link handling
   const { showConfirmDialog, pendingInviterAddress, handleConfirm, handleCancel, isProcessing: isProcessingInvite } = useInviteLink();
 
-  // Initialize selectedLotteryId when currentLotteryId is loaded
   useEffect(() => {
     if (currentLotteryId !== undefined && selectedLotteryId === undefined) {
       setSelectedLotteryId(currentLotteryId);
     }
   }, [currentLotteryId, selectedLotteryId]);
 
-  // Convert lottery to Round format
   const { round } = useLotteryData({
     currentLottery,
     currentLotteryId,
     priceTicketInPoint,
   });
 
-  // Buy tickets handler
   const { handleBuy } = useBuyTickets({
     buyTickets,
     currentLotteryId,
     onSuccess: () => {
       showNotification(`Successfully bought tickets!`);
-    setActiveTab('mytickets');
+      setActiveTab('mytickets');
     },
     onError: (error) => {
       showNotification(error);
     },
   });
 
-  // Refetch when buy is confirmed
   useEffect(() => {
     if (isBuyConfirmed) {
       // Data will be refetched automatically by hooks
@@ -127,7 +119,6 @@ const App: React.FC = () => {
 
         <Notification message={notification} />
 
-        {/* Invite Confirm Dialog */}
         {showConfirmDialog && pendingInviterAddress && (
           <InviteConfirmDialog
             inviterAddress={pendingInviterAddress}

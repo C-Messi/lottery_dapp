@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect } from 'react';
 import { usePublicClient } from 'wagmi';
-import { formatTicketNumber, formatPoq, calculateBracket } from '../../src/utils/format';
-import { useUserTickets, useLotteryInfo } from '../../src/hooks/useLotteryContract';
-import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from '../../src/contracts/lotteryContract';
-import { LotteryStatus } from '../../src/types/lottery';
+import { formatTicketNumber, formatPoq, calculateBracket } from '../../utils/format';
+import { useUserTickets, useLotteryInfo } from '../../hooks/useLotteryContract';
+import { LOTTERY_CONTRACT_ADDRESS, LOTTERY_ABI } from '../../contracts/lotteryContract';
+import { LotteryStatus } from '../../types';
 
 interface MyTicketsPageProps {
   tickets: Array<{ ticketId: bigint, number: number, claimed: boolean }>;
@@ -28,31 +28,21 @@ export const MyTicketsPage = ({
   const [isCalculating, setIsCalculating] = useState(false);
   const publicClient = usePublicClient();
 
-  // Use selectedLotteryId from props, fallback to currentLotteryId
   const effectiveLotteryId = selectedLotteryId !== undefined ? selectedLotteryId : currentLotteryId;
-
-  // Get tickets for selected lottery
   const { ticketIds, numbers, statuses, isLoading: isLoadingTickets } = useUserTickets(effectiveLotteryId);
-
-  // Get lottery info to get winning number
   const { lottery: selectedLottery } = useLotteryInfo(effectiveLotteryId);
 
-  // Reset total reward when lottery ID changes
   useEffect(() => {
     setTotalReward(undefined);
   }, [effectiveLotteryId]);
 
-  // Convert to display tickets
   const displayTickets = useMemo(() => {
     if (effectiveLotteryId === currentLotteryId) {
-      // Use props tickets for current lottery
       return tickets;
     }
-
     if (!ticketIds || !numbers || !statuses || ticketIds.length === 0) {
       return [];
     }
-
     return ticketIds.map((ticketId, index) => {
       const ticketIdValue = typeof ticketId === 'bigint' ? ticketId : BigInt(String(ticketId));
       const numberValue = typeof numbers[index] === 'number' ? numbers[index] : Number(numbers[index]);
@@ -66,12 +56,10 @@ export const MyTicketsPage = ({
 
   const unclaimedTickets = displayTickets.filter((t) => !t.claimed);
 
-  // Calculate winning tickets (unclaimed tickets with bracket >= 0)
   const unclaimedWinningTickets = useMemo(() => {
     if (!selectedLottery || selectedLottery.finalNumber === 0) {
       return [];
     }
-
     const winningNumber = selectedLottery.finalNumber;
     return unclaimedTickets.filter((ticket) => {
       const bracket = calculateBracket(ticket.number, winningNumber);
@@ -79,12 +67,10 @@ export const MyTicketsPage = ({
     });
   }, [unclaimedTickets, selectedLottery]);
 
-  // Get ticket status
   const getTicketStatus = (ticket: { ticketId: bigint; number: number; claimed: boolean }): { text: string; className: string } => {
     if (ticket.claimed) {
       return { text: 'Claimed', className: 'bg-slate-100 text-slate-500' };
     }
-
     if (selectedLottery && selectedLottery.status === LotteryStatus.Claimable && selectedLottery.finalNumber > 0) {
       const bracket = calculateBracket(ticket.number, selectedLottery.finalNumber);
       if (bracket < 0) {
@@ -93,7 +79,6 @@ export const MyTicketsPage = ({
         return { text: 'Claimable', className: 'bg-emerald-100 text-emerald-600' };
       }
     }
-
     return { text: 'Active', className: 'bg-blue-100 text-blue-600' };
   };
 
@@ -101,7 +86,6 @@ export const MyTicketsPage = ({
     if (!effectiveLotteryId || !selectedLottery || unclaimedWinningTickets.length === 0) {
       return;
     }
-
     const winningNumber = selectedLottery.finalNumber;
     if (winningNumber === 0) return;
 
@@ -112,7 +96,6 @@ export const MyTicketsPage = ({
         ticketsToClaim.push({ ticketId: ticket.ticketId, bracket });
       }
     }
-
     if (ticketsToClaim.length === 0) return;
 
     const ticketIdsToClaim = ticketsToClaim.map((t) => t.ticketId);
@@ -124,7 +107,6 @@ export const MyTicketsPage = ({
     if (!effectiveLotteryId || !selectedLottery || displayTickets.length === 0 || !publicClient) {
       return;
     }
-
     setIsCalculating(true);
     setTotalReward(undefined);
 
@@ -137,10 +119,8 @@ export const MyTicketsPage = ({
       }
 
       let total = BigInt(0);
-
       for (const ticket of displayTickets) {
         const bracket = calculateBracket(ticket.number, winningNumber);
-
         if (bracket >= 0) {
           try {
             const reward = await (publicClient as any).readContract({
@@ -149,7 +129,6 @@ export const MyTicketsPage = ({
               functionName: 'viewRewardsForTicketId',
               args: [BigInt(effectiveLotteryId), ticket.ticketId, bracket],
             });
-
             if (reward) {
               const rewardValue = typeof reward === 'bigint' ? reward : BigInt(String(reward));
               total += rewardValue;
@@ -159,7 +138,6 @@ export const MyTicketsPage = ({
           }
         }
       }
-
       setTotalReward(total);
     } catch (error) {
       console.error('Error calculating total rewards:', error);
@@ -192,7 +170,6 @@ export const MyTicketsPage = ({
         </div>
       )}
 
-      {/* Calculate Rewards Button */}
       {isLotteryClaimable && displayTickets.length > 0 && (
         <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
           <button

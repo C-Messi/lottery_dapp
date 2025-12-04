@@ -18,4 +18,3 @@ export const Header = ({ poqBalance, symbol }: HeaderProps) => {
     </header>
   );
 };
-

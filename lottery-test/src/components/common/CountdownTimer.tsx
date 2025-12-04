@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getTimeRemaining } from '../../src/utils/format';
+import { getTimeRemaining } from '../../utils/format';
 
 interface CountdownTimerProps {
   endTime: bigint;
@@ -36,4 +36,3 @@ export const CountdownTimer = ({ endTime }: CountdownTimerProps) => {
     </div>
   );
 };
-

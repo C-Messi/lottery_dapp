@@ -1,5 +1,5 @@
-import type { Lottery, Ticket } from "../types/lottery";
-import { LotteryStatus } from "../types/lottery";
+import type { Lottery, ContractTicket } from "../types";
+import { LotteryStatus } from "../types";
 
 export const mockCurrentLottery: Lottery = {
   status: LotteryStatus.Open,
@@ -37,7 +37,7 @@ export const mockCurrentLottery: Lottery = {
   finalNumber: 0,
 };
 
-export const mockMyTickets: Ticket[] = [
+export const mockMyTickets: ContractTicket[] = [
   { ticketId: BigInt(1001), number: 1234567, claimed: false },
   { ticketId: BigInt(1002), number: 2345678, claimed: false },
   { ticketId: BigInt(1003), number: 3456789, claimed: true },
@@ -45,3 +45,14 @@ export const mockMyTickets: Ticket[] = [
   { ticketId: BigInt(1005), number: 5678901, claimed: false },
 ];
 
+
+import { PastRoundStats } from "../types";
+
+export const generateHistory = (): PastRoundStats[] => {
+  return Array.from({ length: 10 }).map((_, i) => ({
+    roundId: 401 - i,
+    winnerCount: Math.floor(Math.random() * 50) + 1,
+    totalPool: Math.floor(Math.random() * 1000000) + 500000,
+    winningNumbers: Array.from({ length: 6 }, () => Math.floor(Math.random() * 10)),
+  }));
+};

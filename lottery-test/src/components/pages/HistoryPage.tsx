@@ -6,7 +6,6 @@ interface HistoryPageProps {
 }
 
 export const HistoryPage = ({ history }: HistoryPageProps) => {
-  // Process data for charts
   const chartData = history.map(h => ({
       name: `#${h.roundId}`,
       Pool: h.totalPool,
@@ -17,7 +16,6 @@ export const HistoryPage = ({ history }: HistoryPageProps) => {
     <div className="px-4 pb-32 space-y-6 pt-4 animate-in fade-in slide-in-from-right-8 duration-500">
        <h2 className="text-2xl font-bold text-slate-800">Round History</h2>
        
-       {/* Analytics */}
        <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 h-64">
            <h3 className="text-sm font-bold text-slate-500 mb-4">Prize Pool Trend</h3>
            <ResponsiveContainer width="100%" height="85%">
@@ -50,7 +48,6 @@ export const HistoryPage = ({ history }: HistoryPageProps) => {
            </ResponsiveContainer>
        </div>
 
-       {/* List */}
        <div className="space-y-3">
            {history.map(round => (
                <div key={round.roundId} className="bg-white rounded-xl p-4 shadow-sm border border-slate-100 flex justify-between items-center">
@@ -77,4 +74,3 @@ export const HistoryPage = ({ history }: HistoryPageProps) => {
     </div>
   );
 };
-

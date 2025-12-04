@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Round } from '../../types';
-import { formatPoq, getTimeRemaining } from '../../src/utils/format';
+import { formatPoq, getTimeRemaining } from '../../utils/format';
 import { IconTicket, IconSparkles, IconPlus, IconMinus } from '../ui/Icons';
 import { NumberSelector } from '../common/NumberSelector';
 import { CountdownTimer } from '../common/CountdownTimer';
-import { LotteryStatus } from '../../src/types/lottery';
-import { useLotteryInfo } from '../../src/hooks/useLotteryContract';
+import { LotteryStatus } from '../../types';
+import { useLotteryInfo } from '../../hooks/useLotteryContract';
 
 interface HomePageProps {
   round: Round;
@@ -21,14 +21,8 @@ interface HomePageProps {
   nativeSymbol?: string;
 }
 
-/**
- * Format final number for display: remove first digit and reverse the last 6 digits
- * @param finalNumber - The final number from contract (7 digits, 1000000-1999999)
- * @returns Formatted string for display
- */
 const formatFinalNumber = (finalNumber: number): string => {
   const numberStr = finalNumber.toString().padStart(7, "0");
-  // Get the last 6 digits (indices 1-6), reverse them
   const lastSix = numberStr.slice(1);
   const reversed = lastSix.split("").reverse().join("");
   return reversed;
@@ -37,32 +31,22 @@ const formatFinalNumber = (finalNumber: number): string => {
 const getStatusText = (status: number | undefined): string => {
   if (status === undefined) return 'Unknown';
   switch (status) {
-    case LotteryStatus.Pending:
-      return 'Pending';
-    case LotteryStatus.Open:
-      return 'Open';
-    case LotteryStatus.Close:
-      return 'Close';
-    case LotteryStatus.Claimable:
-      return 'Claimable';
-    default:
-      return 'Unknown';
+    case LotteryStatus.Pending: return 'Pending';
+    case LotteryStatus.Open: return 'Open';
+    case LotteryStatus.Close: return 'Close';
+    case LotteryStatus.Claimable: return 'Claimable';
+    default: return 'Unknown';
   }
 };
 
 const getStatusColor = (status: number | undefined): string => {
   if (status === undefined) return 'bg-slate-400';
   switch (status) {
-    case LotteryStatus.Pending:
-      return 'bg-yellow-400';
-    case LotteryStatus.Open:
-      return 'bg-emerald-400';
-    case LotteryStatus.Close:
-      return 'bg-red-400';
-    case LotteryStatus.Claimable:
-      return 'bg-blue-400';
-    default:
-      return 'bg-slate-400';
+    case LotteryStatus.Pending: return 'bg-yellow-400';
+    case LotteryStatus.Open: return 'bg-emerald-400';
+    case LotteryStatus.Close: return 'bg-red-400';
+    case LotteryStatus.Claimable: return 'bg-blue-400';
+    default: return 'bg-slate-400';
   }
 };
 
@@ -85,7 +69,6 @@ export const HomePage = ({
   const [currency, setCurrency] = useState<'poq' | 'points'>('poq');
   const [showPastLottery, setShowPastLottery] = useState(false);
 
-  // Get past lottery info if selected
   const effectiveSelectedLotteryId = selectedLotteryId !== undefined ? selectedLotteryId : currentLotteryId;
   const { lottery: pastLottery } = useLotteryInfo(
     showPastLottery && effectiveSelectedLotteryId !== undefined && effectiveSelectedLotteryId !== currentLotteryId 
@@ -93,11 +76,9 @@ export const HomePage = ({
       : undefined
   );
 
-  // Use past lottery data if showing past, otherwise use current round
   const isPastLottery = showPastLottery && pastLottery !== undefined;
   const displayLotteryId = showPastLottery && effectiveSelectedLotteryId !== currentLotteryId ? effectiveSelectedLotteryId : round.id;
 
-  // Generate list of past lottery IDs
   const pastLotteryIds: number[] = [];
   if (currentLotteryId !== undefined && currentLotteryId > 0) {
     for (let i = 0; i < currentLotteryId; i++) {
@@ -107,26 +88,18 @@ export const HomePage = ({
 
   const handleTogglePastLottery = () => {
     if (!showPastLottery) {
-      // When switching to past lottery, select the most recent one
       if (currentLotteryId !== undefined && currentLotteryId > 0) {
         const newLotteryId = currentLotteryId - 1;
-        if (onLotteryIdChange) {
-          onLotteryIdChange(newLotteryId);
-        }
+        if (onLotteryIdChange) onLotteryIdChange(newLotteryId);
       }
     } else {
-      // When switching back to current lottery
-      if (onLotteryIdChange && currentLotteryId !== undefined) {
-        onLotteryIdChange(currentLotteryId);
-      }
+      if (onLotteryIdChange && currentLotteryId !== undefined) onLotteryIdChange(currentLotteryId);
     }
     setShowPastLottery(!showPastLottery);
   };
 
   const handlePastLotteryChange = (lotteryId: number) => {
-    if (onLotteryIdChange) {
-      onLotteryIdChange(lotteryId);
-    }
+    if (onLotteryIdChange) onLotteryIdChange(lotteryId);
   };
 
   const handleManualBuy = async () => {
@@ -147,27 +120,22 @@ export const HomePage = ({
   const pointBalanceNum = Number(pointBalance);
   const canAfford = currency === 'poq' ? poqBalanceNum >= totalCost : pointBalanceNum >= totalCost;
 
-  // Get display data based on whether showing past or current lottery
   const displayPrizePool = isPastLottery && pastLottery ? pastLottery.amountCollectedInPoq : round.amountCollectedInPoq;
   const displayPriceTicket = isPastLottery && pastLottery ? pastLottery.priceTicketInPoq : round.priceTicketInPoq;
   const displayStatus = isPastLottery && pastLottery ? pastLottery.status : round.lotteryStatus;
   const displayEndTime = isPastLottery && pastLottery ? pastLottery.endTime : (round.firstTicketIdNextLottery && round.firstTicketId ? BigInt(Math.floor(new Date(round.endTime).getTime() / 1000)) : BigInt(0));
   const displayFinalNumber = isPastLottery && pastLottery ? pastLottery.finalNumber : round.finalNumber;
 
-  // Calculate total tickets
   let totalTickets = 0;
   if (isPastLottery && pastLottery) {
-    // For past lottery, use firstTicketIdNextLottery - firstTicketId
     if (pastLottery.firstTicketIdNextLottery != null && pastLottery.firstTicketId != null) {
       totalTickets = Number(pastLottery.firstTicketIdNextLottery - pastLottery.firstTicketId);
     }
   } else if (round.status === 'claimable' || round.status === 'close') {
-    // For finished lottery, use firstTicketIdNextLottery - firstTicketId
     if (round.firstTicketIdNextLottery != null && round.firstTicketId != null) {
       totalTickets = Number(round.firstTicketIdNextLottery - round.firstTicketId);
     }
   } else {
-    // For current lottery, use currentTicketId - firstTicketId
     if (currentTicketId != null && round.firstTicketId != null) {
       totalTickets = Number(currentTicketId - round.firstTicketId);
     }
@@ -185,17 +153,11 @@ export const HomePage = ({
 
   return (
     <div className="px-4 pb-32 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      
-      {/* Hero Card */}
       <div className={`relative mt-4 rounded-[2rem] p-6 text-white shadow-2xl overflow-hidden ${isPastLottery ? 'bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800 shadow-slate-200' : 'bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-600 shadow-violet-200'}`}>
         <div className="absolute top-0 right-0 w-48 h-48 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/4 blur-3xl"></div>
         <div className="relative z-10 flex flex-col items-center gap-4">
-            {/* Header with round switch */}
             <div className="flex items-center justify-between w-full">
-              <button
-                onClick={handleTogglePastLottery}
-                className="text-xs bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/20 transition-colors"
-              >
+              <button onClick={handleTogglePastLottery} className="text-xs bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/20 transition-colors">
                 {showPastLottery ? '← Current' : 'Past →'}
               </button>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
@@ -209,7 +171,6 @@ export const HomePage = ({
               </div>
             </div>
 
-            {/* Past lottery selector */}
             {showPastLottery && pastLotteryIds.length > 0 && (
               <div className="w-full">
                 <select
@@ -218,9 +179,7 @@ export const HomePage = ({
                   className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 text-sm text-white outline-none"
                 >
                   {pastLotteryIds.map((id) => (
-                    <option key={id} value={id} className="text-slate-800">
-                      Round #{id}
-                    </option>
+                    <option key={id} value={id} className="text-slate-800">Round #{id}</option>
                   ))}
                 </select>
               </div>
@@ -229,11 +188,8 @@ export const HomePage = ({
             <div className="text-center">
                 <p className={`font-medium mb-1 ${isPastLottery ? 'text-slate-300' : 'text-indigo-100'}`}>Prize Pot</p>
                 <h1 className="text-4xl font-extrabold tracking-tight drop-shadow-md">
-                    {displayPrizePool 
-                      ? formatPoq(displayPrizePool).replace(' POQ', '') 
-                      : '0'} {nativeSymbol && <span className="text-2xl opacity-80">{nativeSymbol}</span>}
+                    {displayPrizePool ? formatPoq(displayPrizePool).replace(' POQ', '') : '0'} {nativeSymbol && <span className="text-2xl opacity-80">{nativeSymbol}</span>}
                 </h1>
-                {/* Ticket Price */}
                 <p className={`text-sm mt-1 ${isPastLottery ? 'text-slate-400' : 'text-indigo-200'}`}>
                   Price: {displayPriceTicket ? formatPoq(displayPriceTicket).replace(' POQ', '') : '0'}{nativeSymbol ? ` ${nativeSymbol}` : ''}
                 </p>
@@ -242,7 +198,6 @@ export const HomePage = ({
             <div className="w-full h-px bg-gradient-to-r from-transparent via-indigo-400 to-transparent opacity-50 my-1"></div>
 
             {isFinished && winningNumber ? (
-              // Claimable state: show winning number and total tickets
               <div className="flex flex-col items-center gap-4 w-full">
                 <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 w-full">
                   <div className="text-center mb-3">
@@ -262,7 +217,6 @@ export const HomePage = ({
                 </div>
               </div>
             ) : (
-              // Normal state: show countdown and tickets sold
               <div className="flex items-center justify-between w-full px-2">
                 <div className="flex flex-col items-start">
                     <span className="text-xs text-indigo-200">Draw In</span>
@@ -275,28 +229,19 @@ export const HomePage = ({
                 <div className="h-10 w-px bg-white/20"></div>
                 <div className="flex flex-col items-end">
                      <span className="text-xs text-indigo-200">Tickets Sold</span>
-                     <div className="text-2xl font-bold font-mono">
-                       {totalTickets > 0 ? totalTickets.toLocaleString() : '0'}
-                     </div>
+                     <div className="text-2xl font-bold font-mono">{totalTickets > 0 ? totalTickets.toLocaleString() : '0'}</div>
                 </div>
               </div>
             )}
         </div>
       </div>
 
-      {/* Controls */}
       <div className="space-y-4">
         <div className="flex p-1 bg-slate-200 rounded-2xl">
-            <button 
-                onClick={() => setMode('manual')}
-                className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all ${mode === 'manual' ? 'bg-white shadow-md text-slate-800' : 'text-slate-500'}`}
-            >
+            <button onClick={() => setMode('manual')} className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all ${mode === 'manual' ? 'bg-white shadow-md text-slate-800' : 'text-slate-500'}`}>
                 Pick Numbers
             </button>
-            <button 
-                onClick={() => setMode('bulk')}
-                className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all ${mode === 'bulk' ? 'bg-white shadow-md text-slate-800' : 'text-slate-500'}`}
-            >
+            <button onClick={() => setMode('bulk')} className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all ${mode === 'bulk' ? 'bg-white shadow-md text-slate-800' : 'text-slate-500'}`}>
                 Lucky Dip
             </button>
         </div>
@@ -334,7 +279,6 @@ export const HomePage = ({
             </div>
         )}
 
-        {/* Payment & Checkout */}
         <div className="bg-white rounded-3xl p-5 shadow-[0_-5px_20px_rgba(0,0,0,0.05)] border border-slate-100 sticky bottom-24">
              <div className="flex justify-between items-center mb-4 bg-slate-50 p-2 rounded-xl">
                  <div className="flex gap-2">
@@ -358,9 +302,7 @@ export const HomePage = ({
                     ${canAfford && canBuyTicket && !isLoading ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white hover:brightness-110' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
              >
                 {isLoading ? 'Processing...' : !canBuyTicket ? 'Lottery Not Open' : canAfford ? (
-                    <>
-                     <IconTicket className="w-5 h-5" /> Buy {mode === 'manual' ? '1' : bulkCount} Ticket{bulkCount > 1 ? 's' : ''}
-                    </>
+                    <><IconTicket className="w-5 h-5" /> Buy {mode === 'manual' ? '1' : bulkCount} Ticket{bulkCount > 1 ? 's' : ''}</>
                 ) : 'Insufficient Balance'}
              </button>
         </div>
@@ -368,4 +310,3 @@ export const HomePage = ({
     </div>
   );
 };
-
