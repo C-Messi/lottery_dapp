@@ -39,11 +39,12 @@
     "ticketPrice": "Ticket Price",
     "totalCost": "Total Cost",
     "buy": "Buy",
-    "buyMultiple": "Buy {{count}} Ticket{{s}}",
+    "buyMultiple": "Buy {{count}} Tickets",
     "processing": "Processing...",
     "lotteryEnded": "The lottery time has ended. Tickets can no longer be purchased.",
     "onlyWhenOpen": "Tickets can only be purchased when the lottery is Open",
-    "insufficientPoints": "Insufficient points. You need {{required}} points but only have {{balance}}."
+    "insufficientPoints": "Insufficient points. You need {{required}} points but only have {{balance}}.",
+    "insufficientBalance": "Insufficient {{symbol}}. You need {{required}} {{symbol}} but only have {{balance}}."
   },
   "myTickets": {
     "title": "My Tickets",

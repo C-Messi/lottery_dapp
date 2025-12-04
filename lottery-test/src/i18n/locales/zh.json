@@ -43,7 +43,8 @@
     "processing": "处理中...",
     "lotteryEnded": "彩票时间已结束。无法再购买彩票。",
     "onlyWhenOpen": "只有在彩票开放时才能购买",
-    "insufficientPoints": "积分不足。您需要 {{required}} 积分，但只有 {{balance}} 积分。"
+    "insufficientPoints": "积分不足。您需要 {{required}} 积分，但只有 {{balance}} 积分。",
+    "insufficientBalance": "{{symbol}} 不足。您需要 {{required}} {{symbol}}，但只有 {{balance}}。"
   },
   "myTickets": {
     "title": "我的彩票",

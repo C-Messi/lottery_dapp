@@ -6,8 +6,8 @@
  * 
  * To change the chain:
  * 1. Update TARGET_CHAIN_ID below
- * 2. Import the corresponding chain from wagmi/chains in index.tsx
- * 3. Add the chain to the chains array in index.tsx
+ * 2. Import the corresponding chain from wagmi/chains in main.tsx
+ * 3. Add the chain to the chains array in main.tsx
  */
 
 // ============================================
@@ -20,8 +20,10 @@
 // - Base Mainnet: 8453
 // - Ethereum Mainnet: 1
 // - Ethereum Sepolia: 11155111
+// - PopChain: 7257
 export const TARGET_CHAIN_ID = 84532; // Base Sepolia
 // export const TARGET_CHAIN_ID = 97; // BSC Testnet
+// export const TARGET_CHAIN_ID = 7257; // PopChain
 // ============================================
 // Contract Addresses
 // ============================================
@@ -32,13 +34,7 @@ export const TARGET_CHAIN_ID = 84532; // Base Sepolia
  */
 export const LOTTERY_CONTRACT_ADDRESS = "0xD972D7Fbe517fDb4cd0f8acb356E8AA88360D76b" as const; // Base Sepolia
 // export const LOTTERY_CONTRACT_ADDRESS = "0xdedfbb63fed90fd557d85f86335d2bc3c33c4ae8" as const; // BSC Testnet
-
-/**
- * ERC20 Token Contract Address
- * Update this when using a different token contract
- */
-export const ERC20_CONTRACT_ADDRESS = "0x23E49efb323Cfd267754718CEf59D73Ded13d077" as const; // Base Sepolia
-// export const ERC20_CONTRACT_ADDRESS = "0x5d2803cf9e86d28a9a98f4864858145e4d6c188b" as const; // BSC Testnet
+// export const LOTTERY_CONTRACT_ADDRESS = "0x03514F1D095491B5dF98eaf00aF4dC225F379185" as const; // PopChain
 
 // ============================================
 // Configuration Object
@@ -46,12 +42,10 @@ export const ERC20_CONTRACT_ADDRESS = "0x23E49efb323Cfd267754718CEf59D73Ded13d07
 export interface ContractConfig {
   chainId: number;
   lotteryAddress: `0x${string}`;
-  erc20Address: `0x${string}`;
 }
 
 export const contractConfig: ContractConfig = {
   chainId: TARGET_CHAIN_ID,
   lotteryAddress: LOTTERY_CONTRACT_ADDRESS as `0x${string}`,
-  erc20Address: ERC20_CONTRACT_ADDRESS as `0x${string}`,
 };
 

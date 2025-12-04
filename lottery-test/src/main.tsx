@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { WagmiProvider, http } from "wagmi";
+import { defineChain } from "viem";
 import { baseSepolia } from "wagmi/chains";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -15,14 +16,35 @@ import './i18n/config';
 
 const queryClient = new QueryClient();
 
+// PopChain 主网 自定义链配置
+export const popChain = defineChain({
+  id: 7257,
+  name: "PopChain",
+  nativeCurrency: {
+    decimals: 18,
+    name: "POP",
+    symbol: "POP",
+  },
+  rpcUrls: {
+    default: {
+      http: ["https://rpc.popchain.pro"],
+    },
+  },
+  blockExplorers: {
+    default: { name: "PopChain Explorer", url: "https://scan.popchain.ai" },
+  },
+});
+
 // To change the chain, update TARGET_CHAIN_ID in src/config/contracts.ts
 // and import/add the corresponding chain object here
 const wagmiConfig = getDefaultConfig({
   appName: "PoqLottery Test",
-  projectId: "YOUR_WALLETCONNECT_PROJECT_ID",
-  chains: [baseSepolia],
+  projectId: "c46d6dd8bb4b4c2d56e8bf30f8355883",
+  chains: [baseSepolia,popChain],
+  // chains: [popChain],
   transports: {
     [baseSepolia.id]: http(),
+    [popChain.id]: http(),
   },
 });
 

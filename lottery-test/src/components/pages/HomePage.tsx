@@ -317,7 +317,9 @@ export const HomePage = ({
              >
                 {isLoading ? t('buyTickets.processing') : !canBuyTicket ? t('buyTickets.onlyWhenOpen') : canAfford ? (
                     <><IconTicket className="w-5 h-5" /> {t('buyTickets.buyMultiple', { count: mode === 'manual' ? 1 : bulkCount })}</>
-                ) : t('buyTickets.insufficientPoints', { required: totalCost, balance: currency === 'poq' ? poqBalanceNum : pointBalanceNum })}
+                ) : currency === 'poq' 
+                    ? t('buyTickets.insufficientBalance', { required: totalCost, balance: poqBalanceNum, symbol: nativeSymbol || 'Token' })
+                    : t('buyTickets.insufficientPoints', { required: totalCost, balance: pointBalanceNum })}
              </button>
         </div>
       </div>

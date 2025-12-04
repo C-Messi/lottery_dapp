@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useAccount, useChains } from 'wagmi';
+import { useAccount, useChains, useBalance } from 'wagmi';
 import { PastRoundStats } from './types';
 import { generateHistory } from './data/mockData';
 import { useLottery } from './hooks/useLottery';
-import { useERC20Balance } from './hooks/useERC20';
+
 import { usePoints } from './hooks/usePoints';
 import { useBuyTickets } from './hooks/useBuyTickets';
 import { useLotteryData } from './hooks/useLotteryData';
@@ -23,13 +23,18 @@ const App: React.FC = () => {
   const [history] = useState<PastRoundStats[]>(generateHistory());
   const [selectedLotteryId, setSelectedLotteryId] = useState<number | undefined>(undefined);
   
-  const { isConnected, chain } = useAccount();
+  const { isConnected, chain, address } = useAccount();
   const chains = useChains();
   
   const nativeSymbol = isConnected && chain ? chain.nativeCurrency?.symbol : '';
   
+  // Get native token balance (ETH, etc.)
+  const { data: nativeBalanceData } = useBalance({
+    address: address,
+  });
+  const nativeBalance = nativeBalanceData?.value ?? BigInt(0);
+  
   const { currentLottery, myTickets, isLoading: isLoadingLottery, buyTickets, claimTickets, currentLotteryId, currentTicketId, isBuyingTickets, isBuyConfirmed, isClaimingTickets, claimTicketsError } = useLottery();
-  const { balance: poqBalance, symbol } = useERC20Balance();
   const { pointBalance, priceTicketInPoint, setInviter, isPending: isSettingInviter, inviter, rewardInviterPoint, rewardInviterNumTicket, inviteTicketBalance, remainingTicketsForReward, refetchAll: refetchPoints } = usePoints();
   const { notification, showNotification } = useNotification();
   
@@ -69,13 +74,13 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-violet-200">
       <div className="max-w-md mx-auto min-h-screen bg-white sm:shadow-2xl sm:overflow-hidden relative border-x border-slate-100">
         
-        <Header poqBalance={poqBalance} symbol={symbol} />
+        <Header poqBalance={nativeBalance} symbol={nativeSymbol} />
 
         <main className="relative z-10">
           {activeTab === 'home' && (
             <HomePage 
               round={round} 
-              poqBalance={poqBalance}
+              poqBalance={nativeBalance}
               pointBalance={pointBalance}
               priceTicketInPoint={priceTicketInPoint}
               onBuy={handleBuy}
