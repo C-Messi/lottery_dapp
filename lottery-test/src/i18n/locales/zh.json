@@ -7,7 +7,9 @@
     "roundPool": "奖池",
     "buy": "购买",
     "myTickets": "我的彩票",
-    "points": "积分"
+    "points": "积分",
+    "predict": "预测",
+    "comingSoon": "即将上线"
   },
   "lotteryCard": {
     "round": "第 {{id}} 轮",

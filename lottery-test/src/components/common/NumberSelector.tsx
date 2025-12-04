@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconSparkles } from '../ui/Icons';
 
 interface NumberSelectorProps {
@@ -8,6 +9,7 @@ interface NumberSelectorProps {
 }
 
 export const NumberSelector = ({ selected, onSelect, onRandom }: NumberSelectorProps) => {
+  const { t } = useTranslation();
   const [activeSlot, setActiveSlot] = useState<number>(0);
 
   const handleNumClick = (num: number) => {
@@ -18,9 +20,9 @@ export const NumberSelector = ({ selected, onSelect, onRandom }: NumberSelectorP
   return (
     <div className="bg-white rounded-3xl p-6 shadow-xl border border-slate-100 flex flex-col gap-6">
       <div className="flex justify-between items-center mb-2">
-        <h3 className="font-bold text-slate-700 text-lg">Pick Your Numbers</h3>
+        <h3 className="font-bold text-slate-700 text-lg">{t('buyTickets.yourTicketNumbers')}</h3>
         <button onClick={onRandom} className="text-violet-600 text-sm font-semibold flex items-center gap-1 bg-violet-50 px-3 py-1.5 rounded-full hover:bg-violet-100 transition-colors">
-          <IconSparkles className="w-4 h-4" /> Random
+          <IconSparkles className="w-4 h-4" /> {t('buyTickets.generateRandom')}
         </button>
       </div>
       

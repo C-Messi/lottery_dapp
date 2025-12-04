@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { usePublicClient } from 'wagmi';
 import { formatTicketNumber, formatPoq, calculateBracket } from '../../utils/format';
 import { useUserTickets, useLotteryInfo } from '../../hooks/useLotteryContract';
@@ -13,6 +14,7 @@ interface MyTicketsPageProps {
   onClaim: (lotteryId: number, ticketIds: bigint[], brackets: number[]) => void;
   isClaiming?: boolean;
   claimError?: Error | null;
+  nativeSymbol?: string;
 }
 
 export const MyTicketsPage = ({ 
@@ -22,8 +24,10 @@ export const MyTicketsPage = ({
   currentLotteryId,
   onClaim,
   isClaiming,
-  claimError
+  claimError,
+  nativeSymbol = ''
 }: MyTicketsPageProps) => {
+  const { t } = useTranslation();
   const [totalReward, setTotalReward] = useState<bigint | undefined>(undefined);
   const [isCalculating, setIsCalculating] = useState(false);
   const publicClient = usePublicClient();
@@ -69,17 +73,17 @@ export const MyTicketsPage = ({
 
   const getTicketStatus = (ticket: { ticketId: bigint; number: number; claimed: boolean }): { text: string; className: string } => {
     if (ticket.claimed) {
-      return { text: 'Claimed', className: 'bg-slate-100 text-slate-500' };
+      return { text: t('myTickets.status.claimed'), className: 'bg-slate-100 text-slate-500' };
     }
     if (selectedLottery && selectedLottery.status === LotteryStatus.Claimable && selectedLottery.finalNumber > 0) {
       const bracket = calculateBracket(ticket.number, selectedLottery.finalNumber);
       if (bracket < 0) {
-        return { text: 'Unlucky', className: 'bg-red-100 text-red-600' };
+        return { text: t('myTickets.status.unlucky'), className: 'bg-red-100 text-red-600' };
       } else {
-        return { text: 'Claimable', className: 'bg-emerald-100 text-emerald-600' };
+        return { text: t('status.claimable'), className: 'bg-emerald-100 text-emerald-600' };
       }
     }
-    return { text: 'Active', className: 'bg-blue-100 text-blue-600' };
+    return { text: t('myTickets.status.active'), className: 'bg-blue-100 text-blue-600' };
   };
 
   const handleClaim = () => {
@@ -152,21 +156,21 @@ export const MyTicketsPage = ({
   return (
     <div className="px-4 pb-32 pt-4 space-y-6 animate-in fade-in slide-in-from-right-8 duration-500">
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold text-slate-800">My Tickets</h2>
+        <h2 className="text-2xl font-bold text-slate-800">{t('myTickets.title')}</h2>
         {unclaimedWinningTickets.length > 0 && (
           <button
             onClick={handleClaim}
             disabled={isClaiming || !effectiveLotteryId || !selectedLottery || selectedLottery.finalNumber === 0}
             className="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-bold text-sm shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isClaiming ? 'Claiming...' : `Claim All (${unclaimedWinningTickets.length})`}
+            {isClaiming ? t('myTickets.claiming') : t('myTickets.claimAllWithCount', { count: unclaimedWinningTickets.length })}
           </button>
         )}
       </div>
 
       {claimError && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-red-600 text-sm">
-          Claim failed: {claimError.message}
+          {t('myTickets.claimFailed', { message: claimError.message })}
         </div>
       )}
 
@@ -177,25 +181,25 @@ export const MyTicketsPage = ({
             disabled={isCalculating}
             className="w-full py-3 bg-gradient-to-r from-violet-500 to-purple-500 text-white rounded-xl font-bold text-sm shadow-lg disabled:opacity-50"
           >
-            {isCalculating ? 'Calculating...' : 'Calculate Rewards'}
+            {isCalculating ? t('myTickets.calculating') : t('myTickets.calculateRewards')}
           </button>
           {totalReward !== undefined && (
             <div className="mt-3 text-center">
-              <span className="text-sm text-slate-500">Total Rewards: </span>
-              <span className="text-lg font-bold text-emerald-600">{formatPoq(totalReward)}</span>
+              <span className="text-sm text-slate-500">{t('myTickets.totalRewards')} </span>
+              <span className="text-lg font-bold text-emerald-600">{formatPoq(totalReward).replace(' POQ', '')} {nativeSymbol}</span>
             </div>
           )}
         </div>
       )}
 
       <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider">
-        Round #{effectiveLotteryId ?? 'N/A'} ({displayTickets.length} tickets)
+        {t('lotteryCard.round', { id: effectiveLotteryId ?? 'N/A' })} ({displayTickets.length})
       </h3>
 
       {isLoadingTickets ? (
-        <div className="text-center py-12 text-slate-400">Loading tickets...</div>
+        <div className="text-center py-12 text-slate-400">{t('myTickets.loadingTickets')}</div>
       ) : displayTickets.length === 0 ? (
-        <div className="text-center py-12 text-slate-400">No tickets found</div>
+        <div className="text-center py-12 text-slate-400">{t('myTickets.noTicketsFound')}</div>
       ) : (
         <div className="grid grid-cols-1 gap-3">
           {displayTickets.map((t) => {

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 interface InviteConfirmDialogProps {
   inviterAddress: string;
   onConfirm: () => void;
@@ -11,6 +13,8 @@ export const InviteConfirmDialog = ({
   onCancel, 
   isProcessing = false 
 }: InviteConfirmDialogProps) => {
+  const { t } = useTranslation();
+  
   const formatAddress = (address: string) => {
     if (address.length < 10) return address;
     return `${address.slice(0, 6)}...${address.slice(-4)}`;
@@ -27,18 +31,18 @@ export const InviteConfirmDialog = ({
       >
         <div className="px-6 py-4 border-b border-slate-100 bg-gradient-to-r from-violet-50 to-purple-50 rounded-t-2xl">
           <h3 className="text-lg font-bold text-slate-800 text-center">
-            Set Inviter
+            {t('inviteDialog.title')}
           </h3>
         </div>
         
         <div className="p-6 space-y-4">
           <p className="text-sm text-slate-600 text-center leading-relaxed">
-            You've been invited to join Poqlotto! Would you like to set this address as your inviter?
+            {t('inviteDialog.message')}
           </p>
           
           <div className="bg-violet-50 border border-violet-100 rounded-xl p-4 flex flex-col items-center gap-2">
             <span className="text-xs text-violet-500 font-semibold uppercase tracking-wider">
-              Inviter Address
+              {t('inviteDialog.inviterAddress')}
             </span>
             <span 
               className="text-base font-bold text-violet-700 font-mono"
@@ -50,7 +54,7 @@ export const InviteConfirmDialog = ({
           
           <div className="bg-amber-50 border border-amber-100 rounded-xl p-3">
             <p className="text-xs text-amber-700 text-center leading-relaxed">
-              ⚠️ This action cannot be undone. Once set, your inviter cannot be changed.
+              {t('inviteDialog.warning')}
             </p>
           </div>
         </div>
@@ -61,14 +65,14 @@ export const InviteConfirmDialog = ({
             onClick={onCancel}
             disabled={isProcessing}
           >
-            Cancel
+            {t('inviteDialog.cancel')}
           </button>
           <button
             className="flex-1 py-3 px-4 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-xl font-semibold text-sm shadow-lg shadow-violet-200 hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             onClick={onConfirm}
             disabled={isProcessing}
           >
-            {isProcessing ? 'Processing...' : 'Confirm'}
+            {isProcessing ? t('inviteDialog.processing') : t('inviteDialog.confirm')}
           </button>
         </div>
       </div>

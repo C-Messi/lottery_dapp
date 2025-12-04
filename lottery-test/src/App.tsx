@@ -13,7 +13,7 @@ import { Header } from './components/layout/Header';
 import { BottomNav } from './components/layout/BottomNav';
 import { Notification } from './components/layout/Notification';
 import { HomePage } from './components/pages/HomePage';
-import { HistoryPage } from './components/pages/HistoryPage';
+// import { HistoryPage } from './components/pages/HistoryPage'; // Temporarily disabled - Coming soon
 import { RewardsPage } from './components/pages/RewardsPage';
 import { MyTicketsPage } from './components/pages/MyTicketsPage';
 import { InviteConfirmDialog } from './components/common/InviteConfirmDialog';
@@ -87,7 +87,8 @@ const App: React.FC = () => {
               nativeSymbol={nativeSymbol}
             />
           )}
-          {activeTab === 'history' && <HistoryPage history={history} />}
+          {/* History page temporarily disabled - Coming soon */}
+          {/* {activeTab === 'history' && <HistoryPage history={history} />} */}
           {activeTab === 'rewards' && (
             <RewardsPage 
               pointBalance={pointBalance}
@@ -111,6 +112,7 @@ const App: React.FC = () => {
               onClaim={claimTickets}
               isClaiming={isClaimingTickets}
               claimError={claimTicketsError}
+              nativeSymbol={nativeSymbol}
             />
           )}
         </main>

@@ -7,7 +7,9 @@
     "roundPool": "Round Pool",
     "buy": "Buy",
     "myTickets": "My Tickets",
-    "points": "Points"
+    "points": "Points",
+    "predict": "Predict",
+    "comingSoon": "Coming soon"
   },
   "lotteryCard": {
     "round": "Round {{id}}",
