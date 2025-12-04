@@ -30,7 +30,7 @@ export const TARGET_CHAIN_ID = 84532; // Base Sepolia
  * Lottery Contract Address
  * Update this when deploying to a different chain or using a different lottery contract
  */
-export const LOTTERY_CONTRACT_ADDRESS = "0xcBB92739C1563822e6eEFC69883E9bBF1CC4Fd14" as const; // Base Sepolia
+export const LOTTERY_CONTRACT_ADDRESS = "0xD972D7Fbe517fDb4cd0f8acb356E8AA88360D76b" as const; // Base Sepolia
 // export const LOTTERY_CONTRACT_ADDRESS = "0xdedfbb63fed90fd557d85f86335d2bc3c33c4ae8" as const; // BSC Testnet
 
 /**

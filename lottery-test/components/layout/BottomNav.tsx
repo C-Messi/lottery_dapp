@@ -10,9 +10,9 @@ interface BottomNavProps {
 export const BottomNav = ({ activeTab, setActiveTab }: BottomNavProps) => {
   const tabs = [
     { id: 'home', icon: IconTicket, label: 'Play' },
-    { id: 'history', icon: IconHistory, label: 'History' },
-    { id: 'rewards', icon: IconGift, label: 'Rewards' },
     { id: 'mytickets', icon: IconWallet, label: 'My Tix' },
+    { id: 'rewards', icon: IconGift, label: 'Rewards' },
+    { id: 'history', icon: IconHistory, label: 'History' },
   ];
 
   return (
