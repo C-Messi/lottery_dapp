@@ -19,6 +19,8 @@ interface HomePageProps {
   currentLotteryId?: number;
   selectedLotteryId?: number;
   onLotteryIdChange?: (lotteryId: number | undefined) => void;
+  showPastLottery?: boolean;
+  onShowPastLotteryChange?: (show: boolean) => void;
   nativeSymbol?: string;
 }
 
@@ -62,6 +64,8 @@ export const HomePage = ({
   currentLotteryId,
   selectedLotteryId,
   onLotteryIdChange,
+  showPastLottery = false,
+  onShowPastLotteryChange,
   nativeSymbol = ''
 }: HomePageProps) => {
   const { t } = useTranslation();
@@ -69,7 +73,6 @@ export const HomePage = ({
   const [manualNumbers, setManualNumbers] = useState<(number|null)[]>([null, null, null, null, null, null]);
   const [bulkCount, setBulkCount] = useState(1);
   const [currency, setCurrency] = useState<'poq' | 'points'>('poq');
-  const [showPastLottery, setShowPastLottery] = useState(false);
 
   const effectiveSelectedLotteryId = selectedLotteryId !== undefined ? selectedLotteryId : currentLotteryId;
   const { lottery: pastLottery } = useLotteryInfo(
@@ -97,7 +100,7 @@ export const HomePage = ({
     } else {
       if (onLotteryIdChange && currentLotteryId !== undefined) onLotteryIdChange(currentLotteryId);
     }
-    setShowPastLottery(!showPastLottery);
+    if (onShowPastLotteryChange) onShowPastLotteryChange(!showPastLottery);
   };
 
   const handlePastLotteryChange = (lotteryId: number) => {

@@ -22,6 +22,7 @@ const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState('home');
   const [history] = useState<PastRoundStats[]>(generateHistory());
   const [selectedLotteryId, setSelectedLotteryId] = useState<number | undefined>(undefined);
+  const [showPastLottery, setShowPastLottery] = useState(false);
   
   const { isConnected, chain, address } = useAccount();
   const chains = useChains();
@@ -89,6 +90,8 @@ const App: React.FC = () => {
               currentLotteryId={currentLotteryId}
               selectedLotteryId={selectedLotteryId}
               onLotteryIdChange={setSelectedLotteryId}
+              showPastLottery={showPastLottery}
+              onShowPastLotteryChange={setShowPastLottery}
               nativeSymbol={nativeSymbol}
             />
           )}

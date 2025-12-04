@@ -40,11 +40,11 @@ export const popChain = defineChain({
 const wagmiConfig = getDefaultConfig({
   appName: "PoqLottery Test",
   projectId: "c46d6dd8bb4b4c2d56e8bf30f8355883",
-  chains: [baseSepolia,popChain],
+  chains: [baseSepolia],
   // chains: [popChain],
   transports: {
     [baseSepolia.id]: http(),
-    [popChain.id]: http(),
+    // [popChain.id]: http(),
   },
 });
 
