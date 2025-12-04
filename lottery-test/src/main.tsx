@@ -11,6 +11,7 @@ import {
 import "@rainbow-me/rainbowkit/styles.css";
 import App from './App';
 import './index.css';
+import './i18n/config';
 
 const queryClient = new QueryClient();
 

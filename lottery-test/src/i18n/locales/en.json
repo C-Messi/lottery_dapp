@@ -1,0 +1,110 @@
+{
+  "app": {
+    "title": "🎰 POQ Lottery",
+    "loading": "Loading lottery data..."
+  },
+  "nav": {
+    "roundPool": "Round Pool",
+    "buy": "Buy",
+    "myTickets": "My Tickets",
+    "points": "Points"
+  },
+  "lotteryCard": {
+    "round": "Round {{id}}",
+    "past": "Past",
+    "current": "Current",
+    "selectPastLottery": "Select Past Lottery:",
+    "select": "Select...",
+    "prizePool": "Prize Pool",
+    "timeRemaining": "Time Remaining",
+    "winningNumber": "Winning Number",
+    "ticketPrice": "Ticket Price",
+    "totalTickets": "Total Tickets",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
+  },
+  "buyTickets": {
+    "title": "Buy Tickets",
+    "paymentMethod": "Payment Method:",
+    "points": "Points",
+    "numberOfTickets": "Number of Tickets",
+    "yourTicketNumbers": "Your Ticket Numbers",
+    "generateRandom": "Generate Random",
+    "generating": "Generating...",
+    "clickToGenerate": "Click \"Generate Random\" to create your ticket numbers",
+    "ticketPrice": "Ticket Price",
+    "totalCost": "Total Cost",
+    "buy": "Buy",
+    "buyMultiple": "Buy {{count}} Ticket{{s}}",
+    "processing": "Processing...",
+    "lotteryEnded": "The lottery time has ended. Tickets can no longer be purchased.",
+    "onlyWhenOpen": "Tickets can only be purchased when the lottery is Open",
+    "insufficientPoints": "Insufficient points. You need {{required}} points but only have {{balance}}."
+  },
+  "myTickets": {
+    "title": "My Tickets",
+    "titleWithCount": "My Tickets ({{count}})",
+    "noTickets": "You don't have any tickets yet.",
+    "buyToParticipate": "Buy tickets to participate in the lottery!",
+    "claimAll": "Claim All",
+    "claiming": "Claiming...",
+    "claimAllWithCount": "Claim All ({{count}})",
+    "calculateRewards": "Calculate Total Rewards",
+    "calculating": "Calculating...",
+    "totalRewards": "Total Rewards:",
+    "loadingTickets": "Loading tickets...",
+    "noTicketsFound": "No tickets found for this lottery.",
+    "claimFailed": "Claim failed: {{message}}",
+    "status": {
+      "active": "Active",
+      "claimed": "Claimed",
+      "unlucky": "UNLUCKY"
+    }
+  },
+  "pointsSystem": {
+    "title": "Points System",
+    "yourPointsBalance": "Your Points Balance",
+    "pointsPerTicket": "Points per Ticket:",
+    "rewardPerReferral": "Reward per Referral:",
+    "ticketsForReward": "Tickets for Reward:",
+    "yourInviteTickets": "Your Invite Tickets:",
+    "remainingForReward": "Remaining for Reward:",
+    "loading": "Loading...",
+    "inviter": "Inviter",
+    "yourInviter": "Your Inviter:",
+    "inviterAlreadySet": "✓ Inviter already set",
+    "setInviterAddress": "Set Inviter Address:",
+    "enterInviterAddress": "Enter the address of the user who invited you",
+    "setInviter": "Set Inviter",
+    "processing": "Processing...",
+    "inviterSetSuccess": "Inviter set successfully!",
+    "refresh": "Refresh",
+    "errors": {
+      "enterAddress": "Please enter an inviter address",
+      "invalidFormat": "Invalid address format. Must start with 0x and be 42 characters long.",
+      "cannotSetSelf": "You cannot set yourself as inviter",
+      "failedToSet": "Failed to set inviter",
+      "failedToCopy": "Failed to copy link"
+    },
+    "myInviteLink": "My Invite Link",
+    "copyInviteLink": "Copy Invite Link",
+    "linkCopied": "✓ Link copied to clipboard"
+  },
+  "status": {
+    "pending": "Pending",
+    "open": "Open",
+    "close": "Close",
+    "claimable": "Claimable"
+  },
+  "inviteDialog": {
+    "title": "Confirm Inviter",
+    "message": "You are about to set your inviter. This action can only be done once and cannot be changed later.",
+    "inviterAddress": "Inviter Address",
+    "warning": "⚠️ Warning: Once set, the inviter cannot be changed. Please verify the address is correct.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "processing": "Processing..."
+  }
+}

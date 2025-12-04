@@ -1,4 +1,5 @@
 import { ConnectButton } from '@rainbow-me/rainbowkit';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface HeaderProps {
   poqBalance: bigint;
@@ -16,7 +17,10 @@ export const Header = ({ poqBalance, symbol }: HeaderProps) => {
         />
         <span className="font-bold text-xl tracking-tight text-slate-800">Poqlotto</span>
       </div>
-      <ConnectButton />
+      <div className="flex items-center gap-3">
+        <LanguageSwitcher />
+        <ConnectButton accountStatus="avatar" chainStatus="none" showBalance={true} />
+      </div>
     </header>
   );
 };
